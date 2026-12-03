@@ -1,0 +1,30 @@
+# AfroLinkJP v0.14 — Core Reconstruction
+
+Built independently from the original v0.13 ZIP, not from the previous v0.14 Audit & Stability package. Original branding and every bundled asset preserved. This is a local QA candidate, not a production release.
+
+## Start here (Windows)
+1. Extract the entire ZIP. Open the folder named `AfroLinkJP_v0.14`.
+2. Double-click `START-AFROLINKJP.bat` (requires Python with Windows `py` launcher). It starts a server bound only to the local machine, then opens `http://localhost:5500/`. Keep the server window open. Alternatively run `py -m http.server 5500 --bind 127.0.0.1` in that folder and open the URL yourself. If the port is already in use, stop the old server or use another port and change the browser URL accordingly.
+3. Sign in. The app still uses the public Supabase project configuration from v0.13. Internet is required. This is NOT a separate staging database; do not create or modify real data casually. If you want isolated staging, create a separate Supabase project and update `supabase-config.js` with its public URL and publishable key. Never use a service-role key in this file.
+4. If location is blocked, allow Location in browser site settings and Windows Settings > Privacy & security > Location. Enable Nearby Discovery from Discover, then Update location. A second eligible account within 50 km is needed for a non-empty result.
+
+## Reconstructed areas
+- `index.html`: canonical router, history event dispatch, route validation, account and Live-Community render delegation, search state, mobile Nearby panel, real composer identity, safe template escaping, own profile placeholders, story UUID grouping, route-aware story refresh, object URL cleanup, feed observer cleanup, targeted responsive fixes.
+- `stage2.js`: one auth event subscription, same-account events do not re-navigate, stale profile response guard, sign-out cleanup, editor follows route, upload button selector and duplication guard, profile identity, connection error messages. Explicit recovery flow still requires live redirect testing.
+- `core-media.js`: shared safe URL handling and brand image fallback for broken image loads. A placeholder is not proof an original storage object exists.
+- `stage3.js`: shared responsive Nearby panel state, consent controls, retry/refresh actions, truthful throttle response, session-generation checks, permission errors, optional caller-status RPC.
+- `live-community.js`: centralized room mount, channel and media teardown, duplicate camera prevention, stale media-request cleanup, presence zero, bounded/escaped messages and plain-text reaction notifications. Live chat is a public preview, not a private/membership-authorized production service; camera is a local preview.
+- `supabase/v0.14-core-reconstruction.sql`: additive candidate for separate community-directory policies, approved-membership timestamps, caller-only Nearby status RPC. Existing v0.10 script now drops its own storage read policy before creating it. Neither migration was executed in a real Supabase project.
+
+## Database instructions
+Existing configured project: test the frontend first. Do not rerun old schema scripts blindly. The optional new Nearby status function and community policy changes require the v0.14 migration after confirming the existing v0.06, v0.10 and v0.12 prerequisites. For an empty staging project, run `schema.sql`, `v0.10-location-stories.sql`, `v0.12-communities-foundation.sql`, then `v0.14-core-reconstruction.sql` in that order. Review each result in SQL Editor. Set approved localhost and production URLs in Authentication URL Configuration for email confirmation and password recovery. Do not apply to production until you have a backup and have tested RLS and rollback in staging.
+
+## Test evidence
+`QA-RESULTS.json` records the isolated Chromium DOM regression checks. `tests/dom_regression.py` is the reproducible fixture: install Python Playwright and Beautiful Soup, install Chromium (`playwright install chromium`), then run it from a developer environment. Optionally supply CHROMIUM_PATH. The fixture injects the actual application scripts into an about:blank document and mocks Supabase, geolocation and camera (canvas MediaStream). It simulates history events, not actual browser Back/Forward navigation. Real navigation to localhost and a synthetic HTTPS origin was blocked by the managed environment. Thus these checks are not deployed-website, actual camera, actual network, asset-loading, live database, or cross-device tests. Original bundled assets independently verified with Pillow and byte comparison; JS syntax, CSS parse, static IDs and literal asset references checked.
+
+## Still open — do not call this production-ready
+- True two-account live Supabase authentication, RLS, storage, signed URLs, realtime and Nearby geospatial tests; real geolocation and camera permissions; actual browser reload/back/forward and desktop/mobile visual review.
+- Private-account preferences do not make public profile-media URLs private. Full RLS/privacy design, short-lived signed URLs and revocation/retention, rate limits, atomic location opt-out/update serialization, community membership moderation and authorized private channels require further backend work. Public chat sender names remain untrusted; do not share confidential information.
+- Feed, likes/comments, follows, private messages, marketplace/jobs/events/dating and other sections remain prototypes. Community directory cards and counts remain sample data. No server-side video broadcasting or persistent room chat. No automatic cleanup of expired remote media. Stories remain photo-only. Demo post sharing deep links are not a persistent publishing system.
+- CSS was corrected at key responsive breakpoints, not fully consolidated. Full accessibility, visual and performance audits remain open.
+- Remaining audit items should be tracked against the independent engineering audit included in this package. Do not assume all 74 findings are closed.

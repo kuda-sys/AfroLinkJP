@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title"><title id="title">AfroLinkJP app icon</title>
+<defs>
+ <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#087bff"/><stop offset=".36" stop-color="#3810c9"/><stop offset=".68" stop-color="#a900ee"/><stop offset="1" stop-color="#ff7b19"/></linearGradient>
+ <linearGradient id="ring" x1=".05" y1=".8" x2=".95" y2=".2"><stop stop-color="#00d9ff"/><stop offset=".36" stop-color="#8b39ff"/><stop offset=".66" stop-color="#f000c8"/><stop offset="1" stop-color="#ffad16"/></linearGradient>
+ <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff385d"/><stop offset="1" stop-color="#ff8b20"/></linearGradient>
+ <linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dce8ff"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect x="12" y="12" width="488" height="488" rx="116" fill="url(#bg)"/>
+<path d="M92 394 205 125q11-26 37-26h28q27 0 39 27l112 268h-89l-77-198-78 198z" fill="#08051f" opacity=".23" filter="url(#shadow)" transform="translate(0 9)"/>
+<!-- Rising sun and Fuji detail -->
+<circle cx="361" cy="178" r="69" fill="url(#sun)"/>
+<path d="m292 226 52-55 21 21 16-18 55 52-54-24-19 18-20-18z" fill="#fff" opacity=".98"/>
+<!-- Letter A -->
+<path d="M91 405 204 132q13-31 43-31h19q30 0 43 31l112 273h-91l-74-193-76 193z" fill="url(#shine)"/>
+<!-- Africa silhouette in the A counter -->
+<path d="m225 213 18-14 17 5 12-8 20 8 12 19-4 16 11 14-8 20-13 12-3 23-16 23-10 31-15-14-8-27-16-15-7-21-17-15 4-24-10-16 12-17z" fill="#21104e"/>
+<!-- Orbit / social connection sweep -->
+<path d="M63 301c45-64 164-93 282-71 53 10 92 30 112 54-52-28-112-37-171-30-91 11-166 50-202 93-21 25-29 50-21 70-36-27-35-77 0-116z" fill="url(#ring)"/>
+<path d="M67 302c56-54 165-75 270-52 43 9 82 25 112 45-42-17-93-25-146-22-100 6-188 48-222 102-12 19-16 37-11 53-29-30-30-85-3-126z" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="5"/>
+<path d="M105 390c67 23 177 12 269-27" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="5" stroke-linecap="round"/>
+<circle cx="103" cy="390" r="8" fill="#fff" opacity=".9"/>
+</svg>

@@ -1,3 +1,14 @@
+# v0.15 — Connected Features
+
+Persistent signed-in feature routes; repaired storage setup; improved navigation, media, comments, replies, reactions, internal sharing, location diagnostics, communities, messages, publisher verification, listings, dating opt-in and profiles. See RELEASE-v0.15.md for scope and unverified backend limitations.
+
+# v0.14 — Core Reconstruction (2026-12-03)
+
+- Independent rebuild from original v0.13; supersedes earlier v0.14 Audit & Stability candidate.
+- Canonical navigation, session isolation, safe media and responsive Nearby repairs.
+- Room/media lifecycle fixes, additive migration candidate, Windows local launcher, isolated DOM regression fixture.
+- See RELEASE-NOTES-v0.14.md for evidence and remaining live QA blockers.
+
 # AfroLinkJP changelog
 
 ## v0.06 — Stage 2: Accounts and database integration
@@ -120,15 +131,8 @@
 - Added `LIVE-COMMUNITY-IMPLEMENTATION.md` documenting TikTok LIVE-inspired features and production LiveKit/Supabase requirements.
 - Clarifies that local webcam preview is not yet remote broadcast; production video requires secure server-issued LiveKit tokens and SFU connection.
 
-
-## v0.14 — Audit & Stability Release (2026-12-03)
-- Created an incremental working release from the supplied v0.13 archive; renamed the package root from the stale `AfroLinkJP_v0.11` folder to `AfroLinkJP_v0.14`.
-- Authentication: removed the duplicate `getSession()` initialisation path; prevented token refreshes from reloading member data or forcing navigation to Home; restored the last valid section on `INITIAL_SESSION`; handled profile/settings load failures without leaving the application hidden; made sign-out rely on the auth-state event for cleanup.
-- Profile editor: corrected upload-button selection to match the actual `.pe-photo-copy` markup and restricted profile media URLs to HTTP(S).
-- Navigation/search: corrected global search to use Discover's real search input/state; highlighted Live-Community while the legacy `Communities` route is active; invalid saved routes now fall back to Home.
-- Live-Community: prevented duplicate camera streams; aligned initial mic/camera controls with actual media state; added local media and channel cleanup on sign-out/page exit; added room re-entry channel recovery; validated incoming chat/reaction payloads; capped transient chat history; corrected zero-member presence display; added functional category filters; marked static community totals as sample preview data.
-- Rendering safety: escaped feed/profile/comment/message/story content and toast text; validated media URLs in feed, profile and story renderers; escaped nearby-discovery status messages.
-- Nearby Discovery: now handles the RPC's boolean `false` response when the server's 15-minute update throttle prevents a location write.
-- Database: added the additive `supabase/v0.14-stability-fixes.sql` migration to grant the anon role only the safe membership predicate needed by the public directory policy and to maintain consistent `approved_at` timestamps for approved/pending memberships. The migration has not been run against the live project.
-- Validation: JavaScript syntax checks pass for the inline application and all standalone JavaScript files; static HTML ID, asset-reference, JSON manifest and image-integrity checks are included in the release audit. Browser automation and live database execution could not be completed in this environment.
-- Remaining pre-launch work: private Realtime room authorization, community membership integration, persistent messages, remote LiveKit video, backend integration for posts/likes/comments/follows and the marketplace/jobs/events sections, plus full cross-device and security testing.
+## v0.16 — Signature UI
+- Auto-save avatar and cover on file selection with persistent progress/error reporting and targeted storage/profile repair SQL.
+- Wide desktop profile/editor, modern Home layout, compact on-demand emoji and comment reaction pickers.
+- Dating rotating illustrative banner, responsive discovery cards, categorized selectable interests, photo preview and saved-profile view.
+- 15 isolated browser fixture tests passed; live Supabase validation outstanding.

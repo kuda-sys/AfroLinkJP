@@ -1,16 +1,15 @@
-/* AfroLinkJP v0.06 — Supabase account layer */
+/* AfroLinkJP v0.16 — Supabase account layer */
 (()=>{
  const $=id=>document.getElementById(id);
  const url=window.AFROLINK_SUPABASE_URL||'',key=window.AFROLINK_SUPABASE_ANON_KEY||'';
- const configured=!!(window.supabase&&url.startsWith('https://')&&key&&!key.includes('YOUR_'));
- let client=null,user=null,profile=null,settings=null,mode='login',message='',error='',busy=false,sessionUserId=null;
+ let configured=!!(window.supabase&&url.startsWith('https://')&&key&&!key.includes('YOUR_'));
+ let client=null,user=null,profile=null,settings=null,mode='login',message='',error='',busy=false,ready=false,epoch=0; 
  // Detect recovery before Supabase restores its session; INITIAL_SESSION must not send recovery users home.
- const recoveryFromUrl=(()=>{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\?/,''));return q.get('type')==='recovery'||h.get('type')==='recovery'||q.has('code')&&q.get('type')==='recovery'})();
+ const recoveryFromUrl=(()=>{const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.replace(/^#/,'').replace(/^\?/,' '));return q.get('type')==='recovery'||h.get('type')==='recovery'||q.has('code')&&q.get('type')==='recovery'})();
  let recovery=recoveryFromUrl;
- if(configured){try{client=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){console.error(e)}}
- const originalGo=window.App.go;
+ if(configured){try{client=window.supabase.createClient(url,key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}})}catch(e){configured=false;console.error(e)}}
+ const App=window.App;
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const safeMediaUrl=v=>{try{const u=new URL(String(v??''),location.href);return ['https:','http:'].includes(u.protocol)?u.href:''}catch(_){return ''}};
  const root=$('authRoot');
  function shell(html){root.hidden=false;root.innerHTML=`<div class="auth-shell"><section class="auth-card"><div class="auth-brand"><img src="assets/afrolinkjp-icon.svg" alt=""><strong>AfroLink<span>JP</span></strong></div>${html}</section></div>`;document.querySelector('header.top').hidden=true;document.querySelector('.layout').hidden=true;document.querySelector('.mobile').hidden=true}
  function showApp(){root.hidden=true;document.querySelector('header.top').hidden=false;document.querySelector('.layout').hidden=false;document.querySelector('.mobile').hidden=false}
@@ -27,7 +26,7 @@
  }
  function setMode(m){mode=m;message='';error='';renderAuth()}
  async function submit(e){
-  e.preventDefault();if(!client)return;const f=new FormData(e.target);busy=true;message='';error='';renderAuth();
+  e.preventDefault();if(!client||busy)return;const f=new FormData(e.target);busy=true;message='';error='';renderAuth();
   try{
    if(mode==='signup'){
     if(f.get('password')!==f.get('confirm_password'))throw Error('Your passwords do not match.');
@@ -41,49 +40,26 @@
     if(f.get('password')!==f.get('confirm_password'))throw Error('Your passwords do not match.');
     const {error:e1}=await client.auth.updateUser({password:f.get('password')});if(e1)throw e1;recovery=false;history.replaceState({},document.title,location.pathname);mode='login';message='Password updated successfully. Please sign in again.';await client.auth.signOut();
    }
-  }catch(e1){error=e1.message||'Something went wrong. Please try again.'}
-  busy=false;renderAuth();
+  }catch(e1){error=/fetch|network/i.test(e1.message||'')?'Cannot reach Supabase. Check your connection and whether the project is active.':e1.message||'Something went wrong. Please try again.'}
+  busy=false;if(!ready||recovery||mode!=='login')renderAuth();
  }
- async function loadData(){
-  if(!user)return;
-  const {data:p,error:e1}=await client.from('profiles').select('id,display_name,country_of_origin,prefecture,bio,interests,avatar_url,cover_url,updated_at').eq('id',user.id).maybeSingle();
-  if(e1){console.error('AfroLinkJP could not load the signed-in profile:',e1);profile=null;return}
-  profile=p;
-  if(!profile){
-   const m=user.user_metadata||{},row={id:user.id,display_name:m.display_name||(user.email||'member').split('@')[0],country_of_origin:m.country_of_origin||'',prefecture:m.prefecture||'',bio:''};
-   const {data:d,error:e2}=await client.from('profiles').upsert(row).select('*').single();if(!e2)profile=d;else console.error('AfroLinkJP could not create the profile row:',e2);
-  }
-  const {data:st,error:settingsError}=await client.from('user_settings').select('*').eq('user_id',user.id).maybeSingle();
-  if(settingsError)console.warn('AfroLinkJP could not load user settings:',settingsError);
-  settings=st;
+ async function loadData(target){
+  let p=null,st=null;const id=target.id;
+  const result=await client.from('profiles').select('id,display_name,country_of_origin,prefecture,bio,interests,avatar_url,cover_url,updated_at').eq('id',id).maybeSingle();
+  if(result.error)throw result.error;p=result.data;
+  if(!p){const m=target.user_metadata||{};const row={id,display_name:m.display_name||(target.email||'member').split('@')[0],country_of_origin:m.country_of_origin||'',prefecture:m.prefecture||'',bio:''};const r=await client.from('profiles').upsert(row).select('*').single();if(r.error)throw r.error;p=r.data}
+  const r=await client.from('user_settings').select('*').eq('user_id',id).maybeSingle();if(r.error)console.warn('Settings unavailable',r.error);else st=r.data;return {p,st};
  }
  async function onSession(session,event){
-  const nextUser=session?.user||null;
-  if(event==='PASSWORD_RECOVERY')recovery=true;
-  if(recovery){user=nextUser;mode='update';error='';message='';renderAuth();return}
-  if(nextUser){
-   const previousUserId=sessionUserId;
-   user=nextUser;
-   sessionUserId=nextUser.id;
-   // Refreshes must not reload profile data or force the member back to Home.
-   const shouldLoad=event==='INITIAL_SESSION'||event==='SIGNED_IN'||previousUserId!==nextUser.id;
-   if(shouldLoad){try{await loadData()}catch(loadError){profile=null;settings=null;console.error('AfroLinkJP session data could not be loaded:',loadError)}}
-   showApp();syncHeader();
-   if(event==='SIGNED_IN'){
-    if(window.App)originalGo('Home');
-   }else if(event==='INITIAL_SESSION'&&window.App){
-    let saved='Home';
-    try{saved=sessionStorage.getItem('afj_current_page')||'Home'}catch(_){}
-    const allowed=['Home','Discover','Communities','Messages','AfroJobs','AfroMarket','AfroBusiness','AfroDating','AfroEvents','AfroFood','Profile','Notifications','Settings','Saved'];
-    originalGo(allowed.includes(saved)?saved:'Home');
-   }
-   if(shouldLoad||event==='SIGNED_IN')window.dispatchEvent(new CustomEvent('afrolink:session',{detail:{user,profile,settings,event}}));
-  }else if(configured){
-   const hadUser=!!sessionUserId;
-   user=null;sessionUserId=null;profile=null;settings=null;syncHeader();
-   if(hadUser||event==='INITIAL_SESSION'||event==='SIGNED_OUT')window.dispatchEvent(new CustomEvent('afrolink:session',{detail:{user:null,profile:null,settings:null,event}}));
-   renderAuth();
-  }
+  const next=session?.user||null,previous=user?.id||null;
+  if(event==='PASSWORD_RECOVERY'){recovery=true;ready=false;App.resetSession(true);user=next;mode='update';renderAuth();return}
+  if(recovery&&next){user=next;mode='update';renderAuth();return}
+  if(next&&previous===next.id){user=next;return} // same-account SIGNED_IN and TOKEN_REFRESHED are not navigation events
+  const ticket=++epoch;ready=false;user=next;profile=null;settings=null;
+  App.resetSession(!!next);
+  if(!next){recovery=false;mode='login';syncHeader();window.dispatchEvent(new CustomEvent('afrolink:session',{detail:{user:null,profile:null,settings:null,event}}));renderAuth();return}
+  try{const {p,st}=await loadData(next);if(ticket!==epoch)return;profile=p;settings=st}catch(err){if(ticket!==epoch)return;console.warn('Account data unavailable:',err);App.toast('Account data could not load. Check Supabase connection.')}
+  if(ticket!==epoch)return;ready=true;showApp();syncHeader();if(previous&&previous!==next.id)App.go('Home',{historyMode:'replace'});else App.render();window.dispatchEvent(new CustomEvent('afrolink:session',{detail:{user,profile,settings,event}}));
  }
  // One shared identity renderer for both profile bubbles. Always use the authenticated
  // profile record first, then auth metadata as a fallback; never show a demo member photo.
@@ -95,7 +71,7 @@
   el.style.position='relative';
   el.dataset.avatarLoaded='false';
   el.dataset.avatarUrl=avatarUrl||'';
-  if(avatarUrl){
+  avatarUrl=window.AfroMedia.safe(avatarUrl);if(avatarUrl){
    const img=document.createElement('img');
    img.alt=`${name||'Your'} profile photo`;
    img.decoding='async';img.loading='eager';img.draggable=false;
@@ -118,45 +94,38 @@
   ['topAvatar','sideAvatar'].forEach(id=>{const el=$(id);if(el){el.setAttribute('role','img');el.setAttribute('aria-label',photo?`${name} profile photo`:`${name} profile initials`);el.dataset.profileUserId=user?.id||'';}});
  }
  async function saveProfile(){
-  const row={id:user.id,display_name:$('s2Name').value.trim(),country_of_origin:$('s2Country').value.trim(),prefecture:$('s2Prefecture').value.trim(),bio:$('s2Bio').value.trim(),interests:$('s2Interests').value.split(',').map(x=>x.trim()).filter(Boolean),updated_at:new Date().toISOString()};
+  const target=user?.id;if(!target)return;if([...photoBusy].some(k=>k.startsWith(target+':')))return alertToast('Please finish saving your photo first.');const row={id:target,display_name:$('s2Name').value.trim(),country_of_origin:$('s2Country').value.trim(),prefecture:$('s2Prefecture').value.trim(),bio:$('s2Bio').value.trim(),interests:$('s2Interests').value.split(',').map(x=>x.trim()).filter(Boolean),updated_at:new Date().toISOString()};
   if(!row.display_name)return alertToast('Please enter a display name.');
-  const {data,error:e1}=await client.from('profiles').upsert(row).select().single();if(e1)return alertToast(e1.message);profile=data;syncHeader();account();alertToast('Profile saved.');
+  const {data,error:e1}=await client.from('profiles').upsert(row).select().single();if(e1)return alertToast(e1.message);if(user?.id!==target)return;profile=data;syncHeader();if(App.getPage()==='Account')account();alertToast('Profile saved.');
  }
- async function upload(kind){
-  const input=$(kind==='avatar'?'s2Avatar':'s2Cover'),file=input?.files?.[0];
-  if(!file)return alertToast('Choose an image first.');
-  if(file.size>5*1024*1024)return alertToast('Please choose an image under 5 MB.');
-  if(!['image/jpeg','image/png','image/webp'].includes(file.type))return alertToast('Use JPG, PNG or WebP.');
-  const button=input.closest('.pe-photo-copy')?.querySelector('.pe-upload-button')||input.parentElement?.querySelector('.pe-upload-button');
-  if(button){button.disabled=true;button.textContent='Uploading…'}
+ const photoBusy=new Set();
+ function photoStatus(kind,text,failed=false){const el=$('photo-status-'+kind);if(el){el.textContent=text;el.dataset.error=String(failed)}if(failed)alertToast(text)}
+ async function upload(kind,input){
+  if(!['avatar','cover'].includes(kind))return;const target=user?.id;if(!target)return;
+  input=input||$(kind==='avatar'?'s2Avatar':'s2Cover');const file=input?.files?.[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024||!file.size){photoStatus(kind,'Choose a JPG, PNG or WebP image, up to 5 MB.',true);input.value='';return}
+  const key=target+':'+kind;if(photoBusy.has(key))return;photoBusy.add(key);input.disabled=true;
+  let path='',stored=false,committed=false,phase='Storage upload';
+  photoStatus(kind,'Uploading image…');
   try{
    const ext=file.type==='image/png'?'png':file.type==='image/webp'?'webp':'jpg';
-   const path=`${user.id}/${kind}-${Date.now()}.${ext}`;
-   const {error:uploadError}=await client.storage.from('profile-media').upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});
-   if(uploadError)throw uploadError;
-   const {data:publicData}=client.storage.from('profile-media').getPublicUrl(path);
-   if(!publicData?.publicUrl)throw Error('The photo uploaded, but Supabase did not return a public photo URL.');
-   const col=kind==='avatar'?'avatar_url':'cover_url';
-   const {data:updated,error:updateError}=await client.from('profiles').update({[col]:publicData.publicUrl,updated_at:new Date().toISOString()}).eq('id',user.id).select('*').single();
-   if(updateError)throw updateError;
-   if(!updated?.[col])throw Error('The profile was updated, but the saved photo URL could not be confirmed.');
-   profile=updated;
-   if(kind==='avatar')syncHeader();
-   // Re-render the editor, not the Home page, after a successful upload.
-   account();
-   alertToast(kind==='avatar'?'Profile picture updated successfully.':'Cover photo updated successfully.');
-  }catch(err){
-   console.error('AfroLinkJP profile photo upload failed:',err);
-   alertToast('Photo upload failed: '+(err.message||'Please try again.'));
-  }finally{
-   const currentInput=$(kind==='avatar'?'s2Avatar':'s2Cover');
-   const currentButton=currentInput?.closest('.pe-photo-copy')?.querySelector('.pe-upload-button')||currentInput?.parentElement?.querySelector('.pe-upload-button');
-   if(currentButton){currentButton.disabled=false;currentButton.textContent=kind==='avatar'?'Upload avatar':'Upload cover'}
-  }
+   const unique=globalThis.crypto?.randomUUID?.()||Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+   path=`${target}/${kind}-${unique}.${ext}`;
+   const bucket=client.storage.from('profile-media');const result=await bucket.upload(path,file,{upsert:false,contentType:file.type,cacheControl:'3600'});if(result.error)throw result.error;stored=true;
+   if(user?.id!==target)throw Error('Account changed during upload.');
+   phase='Public image URL';const {data}=bucket.getPublicUrl(path);const photo=window.AfroMedia.safe(data?.publicUrl);if(!photo)throw Error('No valid public image URL returned.');
+   phase='Profile database save';photoStatus(kind,'Saving image to your profile…');const col=kind==='avatar'?'avatar_url':'cover_url';
+   const {data:updated,error:updateError}=await client.from('profiles').update({[col]:photo,updated_at:new Date().toISOString()}).eq('id',target).select('*').single();
+   if(updateError)throw updateError;if(!updated||updated[col]!==photo)throw Error('Profile row or saved URL could not be confirmed.');committed=true;
+   if(user?.id!==target)return;profile={...(profile||{}),[col]:updated[col],updated_at:updated.updated_at};syncHeader();
+   document.querySelectorAll('[data-profile-photo="'+kind+'"]').forEach(el=>{if(el.tagName==='IMG'){delete el.dataset.mediaFailed;el.src=photo}else el.style.backgroundImage=`url("${window.AfroMedia.css(photo)}")`});
+   photoStatus(kind,'Saved successfully.');alertToast(kind==='avatar'?'Profile picture saved.':'Cover photo saved.');
+  }catch(err){if(stored&&!committed&&user?.id===target){try{await client.storage.from('profile-media').remove([path])}catch(_){} }if(user?.id===target){const msg=err?.message||String(err);photoStatus(kind,phase+' failed: '+msg+(/bucket|policy|permission|row.level|403|not found/i.test(msg)?' — run PROFILE-REPAIR-v0.16.sql in Supabase.':''),true)}}
+  finally{photoBusy.delete(key);input.disabled=false;input.value=''}
  }
  async function saveSettings(){
-  const row={user_id:user.id,private_account:$('s2Private').checked,email_updates:$('s2Email').checked,updated_at:new Date().toISOString()};
-  const {data,error:e1}=await client.from('user_settings').upsert(row).select().single();if(e1)return alertToast(e1.message);settings=data;alertToast('Settings saved.');
+  const target=user?.id;if(!target)return;const row={user_id:target,private_account:$('s2Private').checked,email_updates:$('s2Email').checked,updated_at:new Date().toISOString()};
+  const {data,error:e1}=await client.from('user_settings').upsert(row).select().single();if(e1)return alertToast(e1.message);if(user?.id!==target)return;settings=data;alertToast('Settings saved.');
  }
  function alertToast(t){if(window.App?.toast)App.toast(t);else alert(t)}
  function account(){
@@ -164,52 +133,21 @@
   if(!user){renderAuth();return}
   const p=profile||{},st=settings||{};
   showApp();const main=$('main');
-  const photo=safeMediaUrl(p.avatar_url)||'assets/afrolinkjp-app-icon-512.png';
-  const cover=safeMediaUrl(p.cover_url);
-  main.innerHTML=`<div class="profile-editor">
-   <header class="pe-heading"><div><div class="pe-eyebrow">YOUR SPACE · AFROLINKJP</div><h1 class="title">Edit profile</h1><p class="muted">Make your profile feel like you. Share a little about who you are and where you belong.</p></div><div class="pe-heading-actions"><button class="soft" onclick="App2.goProfile()">Preview profile</button><button class="btn" onclick="App2.saveProfile()">Save changes</button></div></header>
-   <section class="pe-identity panel">
-    <div class="pe-cover" style="${cover?`background-image:linear-gradient(90deg,rgba(12,24,55,.28),rgba(12,24,55,.05)),url('${esc(cover)}')`:''}"><span class="pe-cover-label">PROFILE COVER</span></div>
-    <div class="pe-identity-body"><img class="pe-avatar" src="${esc(photo)}" alt="Profile photo"><div class="pe-identity-copy"><h2>${esc(p.display_name||'Your name')}</h2><p>${esc(p.prefecture||'Your prefecture')}${p.country_of_origin?' · '+esc(p.country_of_origin):''}</p><span class="pe-member-pill"><i></i> AfroLinkJP member</span></div><button class="soft pe-photo-quick" onclick="document.getElementById('s2Avatar').click()">Change photo</button></div>
-   </section>
-   <div class="pe-grid">
-    <div class="pe-main-column">
-     <section class="panel pe-card" id="pe-about"><div class="pe-card-heading"><div class="pe-step">01</div><div><h3>Basic information</h3><p>How people recognise and find you.</p></div></div>
-      <div class="pe-fields"><label class="pe-field pe-full">Display name<span>Shown on your profile and beside your posts</span><input id="s2Name" maxlength="60" value="${esc(p.display_name)}" placeholder="Your name"></label><label class="pe-field">Country of origin<input id="s2Country" maxlength="60" value="${esc(p.country_of_origin)}" placeholder="e.g. Zimbabwe"></label><label class="pe-field">Prefecture in Japan<input id="s2Prefecture" maxlength="60" value="${esc(p.prefecture)}" placeholder="e.g. Nagano"></label><label class="pe-field pe-full">About you<span>A short introduction for the community · 300 characters maximum</span><textarea id="s2Bio" rows="4" maxlength="300" placeholder="Tell the community a little about yourself…">${esc(p.bio)}</textarea><small class="pe-hint">Keep it friendly. Let people know what makes you, you.</small></label><label class="pe-field pe-full">Interests<span>Separate each interest with a comma</span><input id="s2Interests" value="${esc((p.interests||[]).join(', '))}" placeholder="Food, travel, music, business"></label></div>
-     </section>
-     <section class="panel pe-card" id="pe-photos"><div class="pe-card-heading"><div class="pe-step">02</div><div><h3>Profile photos</h3><p>Add a face and a little personality to your page.</p></div></div>
-      <div class="pe-photo-row"><img class="pe-photo-avatar" src="${esc(photo)}" alt="Current profile picture"><div class="pe-photo-copy"><b>Profile picture</b><p>This is the photo people see beside your name, posts and comments.</p><label class="pe-file-label" for="s2Avatar">Choose a new photo</label><input class="pe-file-input" id="s2Avatar" type="file" accept="image/png,image/jpeg,image/webp"><button class="soft pe-upload-button" onclick="App2.upload('avatar')">Upload profile picture</button></div></div>
-      <div class="pe-cover-row"><div class="pe-cover-thumb" style="${cover?`background-image:url('${esc(cover)}')`:''}"><span>Cover image</span></div><div class="pe-photo-copy"><b>Cover photo</b><p>A wide image that gives your profile its own character.</p><label class="pe-file-label" for="s2Cover">Choose a cover photo</label><input class="pe-file-input" id="s2Cover" type="file" accept="image/png,image/jpeg,image/webp"><button class="soft pe-upload-button" onclick="App2.upload('cover')">Upload cover photo</button></div></div>
-     </section>
-    </div>
-    <aside class="pe-side-column"><section class="panel pe-card pe-completion"><div class="pe-card-heading"><div class="pe-step">03</div><div><h3>Account preferences</h3><p>Choose how you stay connected.</p></div></div><label class="pe-toggle"><span><b>Private account</b><small>Keep this preference for your account.</small></span><input id="s2Private" type="checkbox" ${st.private_account?'checked':''}><i></i></label><label class="pe-toggle"><span><b>Email updates</b><small>Receive community and product updates.</small></span><input id="s2Email" type="checkbox" ${st.email_updates===false?'':'checked'}><i></i></label><button class="soft pe-save-pref" onclick="App2.saveSettings()">Save preferences</button></section>
-     <section class="panel pe-card pe-account-card"><div class="pe-card-heading"><div class="pe-step">04</div><div><h3>Account security</h3><p>Manage your sign-in details.</p></div></div><div class="pe-email"><span>Email address</span><b>${esc(user.email)}</b></div><button class="soft pe-wide-button" onclick="App2.changePassword()">Change password</button><button class="pe-signout" onclick="App2.signOut()">Sign out of AfroLinkJP</button></section>
-     <div class="pe-tip"><span>✦</span><div><b>Your profile, your story</b><p>Keep your details up to date so the community can get to know you.</p></div></div>
-    </aside>
-   </div>
-   <div class="pe-bottom-actions"><button class="soft" onclick="App2.goProfile()">Cancel</button><button class="btn" onclick="App2.saveProfile()">Save profile changes</button></div>
-  </div>`;
+  const photo=window.AfroMedia.safe(p.avatar_url)||'assets/afrolinkjp-app-icon-512.png';
+  const cover=window.AfroMedia.css(p.cover_url);
+  main.innerHTML=`<div class="profile-editor v16-editor">
+   <header class="v16-editor-head"><div><span class="v16-kicker">YOUR AFROLINKJP SPACE</span><h1>Edit your profile</h1><p>Make it unmistakably yours.</p></div><button class="soft" onclick="App2.goProfile()">View profile</button></header>
+   <section class="v16-profile-hero"><div class="v16-cover" data-profile-photo="cover" style="${cover?`background-image:url('${esc(cover)}')`:''}"><button class="v16-glass" onclick="document.getElementById('s2Cover').click()">＋ Change cover</button></div><div class="v16-identity"><img data-profile-photo="avatar" class="v16-avatar" src="${esc(photo)}" alt="Profile picture"><div><h2>${esc(p.display_name||'Your name')}</h2><p>${esc(p.prefecture||'Japan')} ${p.country_of_origin?' · '+esc(p.country_of_origin):''}</p></div><button class="soft" onclick="document.getElementById('s2Avatar').click()">Change photo</button></div><div class="v16-photo-feedback"><input hidden id="s2Avatar" type="file" accept="image/jpeg,image/png,image/webp" onchange="App2.upload('avatar',this)"><input hidden id="s2Cover" type="file" accept="image/jpeg,image/png,image/webp" onchange="App2.upload('cover',this)"><p id="photo-status-avatar" role="status">Profile photo · choose to upload automatically</p><p id="photo-status-cover" role="status">Cover photo · JPG, PNG or WebP, up to 5 MB</p></div></section>
+   <div class="v16-editor-grid"><section class="v16-card"><span class="v16-kicker">01 / ABOUT YOU</span><h2>Personal information</h2><div class="pe-fields"><label class="pe-field pe-full">Display name<input id="s2Name" maxlength="60" value="${esc(p.display_name)}"></label><label class="pe-field">Country of origin<input id="s2Country" maxlength="60" value="${esc(p.country_of_origin)}"></label><label class="pe-field">Prefecture<input id="s2Prefecture" maxlength="60" value="${esc(p.prefecture)}"></label><label class="pe-field pe-full">Bio<textarea id="s2Bio" rows="4" maxlength="300">${esc(p.bio)}</textarea></label><label class="pe-field pe-full">Interests<input id="s2Interests" value="${esc((p.interests||[]).join(', '))}" placeholder="Food, travel, music"></label></div><button class="btn" onclick="App2.saveProfile()">Save personal information</button></section>
+   <aside class="v16-stack"><section class="v16-card"><span class="v16-kicker">02 / PREFERENCES</span><h2>Account settings</h2><label class="pe-toggle"><span><b>Private account</b><small>Preference only: public profile media remains public.</small></span><input id="s2Private" type="checkbox" ${st.private_account?'checked':''}><i></i></label><label class="pe-toggle"><span><b>Email updates</b></span><input id="s2Email" type="checkbox" ${st.email_updates===false?'':'checked'}><i></i></label><button class="soft" onclick="App2.saveSettings()">Save preferences</button></section><section class="v16-card"><span class="v16-kicker">03 / SECURITY</span><h2>Sign-in</h2><p class="v16-email">${esc(user.email)}</p><button class="soft" onclick="App2.changePassword()">Change password</button><button class="pe-signout" onclick="App2.signOut()">Sign out</button></section></aside></div></div>`;
+
  }
  function changePassword(){mode='update';error='';message='';shell(`<h1>Change password</h1><p class="muted">Choose a new password for your account.</p><form class="auth-form" onsubmit="App2.submit(event)"><label>New password<input name="password" type="password" minlength="8" required></label><label>Confirm password<input name="confirm_password" type="password" minlength="8" required></label><button class="auth-primary">Update password</button><button type="button" class="auth-link" onclick="App2.open()">Cancel</button></form>`)}
- function open(){if(!configured){renderAuth();return}if(!user){renderAuth();return}account()}
- function close(){showApp();originalGo('Home')}
- function goProfile(){showApp();if(window.App?.openMyProfile)window.App.openMyProfile();else originalGo('Profile')}
- // One navigation gate only. Profile rendering itself reads App2's live profile; no DOM patching afterwards.
- function go(n){
-  if(configured&&!user){renderAuth();return}
-  if(n==='Account'){open();return}
-  originalGo(n);
- }
- async function signOut(){try{const {error:e1}=await client.auth.signOut();if(e1)throw e1;mode='login';message='';error=''}catch(e1){alertToast(e1.message||'Unable to sign out. Please try again.')}}
- window.App2={open,close,go,goProfile,mode:setMode,submit,saveProfile,upload,saveSettings,changePassword,signOut,syncAvatars:syncHeader,getProfile:()=>profile,getUser:()=>user,getClient:()=>client,getSettings:()=>settings};
- if(configured){
-  if(recovery){mode='update';renderAuth()}
-  client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>onSession(session,event),0)});
-  if(!user)renderAuth();
- }
- // Re-sync after session changes; this is the same function used by profile save/upload.
- window.addEventListener("afrolink:session",syncHeader);
- // Install exactly one navigation wrapper for both configured and demo modes.
- window.App.go=go;
+ function open(){if(!configured||!ready){renderAuth();return}App.go('Account')}
+ function close(){if(configured&&!ready)return renderAuth();showApp();App.go('Home')}
+ function goProfile(){App.go('Profile')}
+ async function signOut(){try{const {error:e}=await client.auth.signOut();if(e)throw e;if(user)await onSession(null,'SIGNED_OUT')}catch(e){alertToast(e.message)}}
+ window.App2={open,close,go:App.go,goProfile,mode:setMode,submit,saveProfile,upload,saveSettings,changePassword,signOut,syncAvatars:syncHeader,getProfile:()=>profile,getUser:()=>user,getClient:()=>client,getSettings:()=>settings,updateNearbySetting:v=>{settings={...(settings||{}),nearby_enabled:v}},canRender:()=>!configured||ready,showSignIn:()=>{if(!ready)renderAuth()},renderAccount:account};
+ if(configured){renderAuth();client.auth.onAuthStateChange((event,session)=>{setTimeout(()=>onSession(session,event),0)})}
  syncHeader();
 })();

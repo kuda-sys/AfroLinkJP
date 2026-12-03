@@ -1,0 +1,55 @@
+[
+  {
+    "test": "Home initial render and escaped identity",
+    "result": "PASS"
+  },
+  {
+    "test": "All 15 routes render",
+    "result": "PASS"
+  },
+  {
+    "test": "Repeated sign-in and token refresh preserve route",
+    "result": "PASS"
+  },
+  {
+    "test": "Simulated history popstate route handling",
+    "result": "PASS"
+  },
+  {
+    "test": "Global search",
+    "result": "PASS"
+  },
+  {
+    "test": "Mobile nearby and throttle feedback",
+    "result": "PASS"
+  },
+  {
+    "test": "Image fallback",
+    "result": "PASS"
+  },
+  {
+    "test": "Post/message escaping",
+    "result": "PASS"
+  },
+  {
+    "test": "Camera duplication and route cleanup",
+    "result": "PASS"
+  },
+  {
+    "test": "Logout stops tracks",
+    "result": "PASS"
+  },
+  {
+    "test": "Second mocked account isolation and async story refresh",
+    "result": "PASS"
+  },
+  {
+    "test": "Invalid route falls back safely",
+    "result": "PASS"
+  },
+  {
+    "test": "Browser page errors",
+    "result": "PASS",
+    "errors": []
+  }
+]

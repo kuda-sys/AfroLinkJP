@@ -1,7 +1,5 @@
 # Stage 2 implementation checklist
 
-> Historical checklist retained for reference. v0.14 confirms that the browser configuration file contains a Supabase project URL and a public publishable key; it does not independently verify the live project's schema, Auth redirect settings, SMTP configuration, or end-to-end account flows. Do not rerun the original schema merely to clear this checklist.
-
 ## Built in v0.06
 - [x] Supabase browser client integration (public key only)
 - [x] Email/password registration
@@ -17,7 +15,7 @@
 - [x] GitHub Pages and Supabase setup guide
 
 ## Requires your Supabase project
-- [x] Project URL and public publishable key are present in `supabase-config.js` (live validity still requires a successful connection)
+- [ ] Add project URL and publishable/anon key to `supabase-config.js`
 - [ ] Run `supabase/schema.sql`
 - [ ] Enable email confirmations
 - [ ] Configure Site URL and Redirect URLs for your GitHub Pages address

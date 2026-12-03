@@ -1,16 +1,8 @@
-# AfroLinkJP v0.14 — Live-Community implementation status and streaming plan
-
-## v0.14 stability corrections
-- Camera preview now prevents duplicate streams and stops local media tracks when leaving, signing out, or navigating away.
-- Mic/camera controls reflect whether local media is actually active.
-- Presence starts at zero and is updated from Realtime presence rather than assuming one member is present.
-- Incoming chat and reaction payloads are validated and escaped before rendering.
-- Community category filters now work; hardcoded community totals are labelled as preview data.
-- Realtime chat remains transient and the current channel is not yet protected by database-backed community membership authorization.
+# AfroLinkJP v0.13 — Live-Community redesign & streaming plan
 
 ## UI implemented in this build
 - Renamed the navigation destination to **Live-Community** (legacy `Communities` route remains supported).
-- Rebuilt the discovery view with responsive, large community tiles, cover photos, distinct community profile images, sample-data labels, search, and prominent Enter controls.
+- Rebuilt the discovery view with responsive, large community tiles, cover photos, distinct community profile images, member totals, search, and prominent Enter controls.
 - Entering a community opens an immersive room view with live-style stage, chat panel, reactions, presence count, mic/camera toggles, and leave controls.
 - Shared text chat, reactions, and presence use Supabase Realtime channels when the authenticated Supabase client is available. Broadcast chat is transient, not a stored message history.
 - Browser camera/microphone preview is local. This is deliberately labelled in the UI; it does not claim to broadcast camera media to other participants.
