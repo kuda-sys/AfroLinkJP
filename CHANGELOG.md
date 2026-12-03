@@ -136,3 +136,9 @@ Persistent signed-in feature routes; repaired storage setup; improved navigation
 - Wide desktop profile/editor, modern Home layout, compact on-demand emoji and comment reaction pickers.
 - Dating rotating illustrative banner, responsive discovery cards, categorized selectable interests, photo preview and saved-profile view.
 - 15 isolated browser fixture tests passed; live Supabase validation outstanding.
+
+## v0.17 — Trust & Administration
+- Confirmation-code registration, resend, safer profile/settings loading.
+- Separate MFA-gated admin console and database enforcement.
+- Trusted-publisher screening, reversible moderation, audit logs and member reports.
+- Additive migration; live SQL, SMTP and multi-user security tests remain pending.

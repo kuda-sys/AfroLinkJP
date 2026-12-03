@@ -1,0 +1,10 @@
+[
+  {
+    "test": "Signup code screen, resend, invalid code, valid confirmation and session",
+    "result": "PASS"
+  },
+  {
+    "test": "Password reset request, recovery event and password update",
+    "result": "PASS"
+  }
+]

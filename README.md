@@ -1,9 +1,8 @@
-# AfroLinkJP v0.16 — Signature UI
+# AfroLinkJP v0.17 — Trust & Administration
 
-Start with **RELEASE-v0.16.md**. Built incrementally from v0.15 Connected Features.
-
-- Windows launcher: `START-AFROLINKJP.bat` after extracting all files.
-- Existing v0.15 database: `supabase/PROFILE-REPAIR-v0.16.sql`.
-- New installation: `supabase/SETUP-v0.15.sql`, then the targeted profile repair.
-- Existing manual publisher approvals / optional community seed: `supabase/ADMIN-v0.15.sql`.
-- Fixture test results: `QA-RESULTS-v0.16.json`.
+Start with **RELEASE-v0.17.md**. Incremental upgrade from v0.16 Signature UI.
+- Existing Supabase project: back up first, apply `supabase/v0.17-trust-admin.sql` after v0.15/v0.16 setup.
+- Administration: `admin.html`, role bootstrap via `supabase/BOOTSTRAP-ADMIN-v0.17.sql`, MFA required.
+- Email templates: `supabase/email-templates/` (configure custom SMTP and redirect URLs).
+- Local testing: extract ZIP and use `START-AFROLINKJP.bat`.
+- QA: `QA-RESULTS-v0.17-*.json`; simulated browser results only, live backend pending.

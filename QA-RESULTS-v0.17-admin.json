@@ -1,0 +1,14 @@
+[
+  {
+    "test": "Non-admin denied before any data request",
+    "result": "PASS"
+  },
+  {
+    "test": "MFA gate before admin data request",
+    "result": "PASS"
+  },
+  {
+    "test": "Dashboard renders totals, escapes content, submits reasoned action",
+    "result": "PASS"
+  }
+]
