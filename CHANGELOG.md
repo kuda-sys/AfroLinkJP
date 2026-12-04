@@ -1,3 +1,8 @@
+## v0.23 — Live Communities Foundation (pilot)
+- Added four-participant WebRTC live rooms with independent microphone and camera controls.
+- Added authenticated signaling and room leases; existing community membership and chat preserved.
+- Local browser regression passed; live media and SQL validation pending.
+
 ## v0.21 — Creative Studio & Dating Spaces
 - Shared crop/filter/trim editor, cleaner post menu, profile Photos/Videos tabs.
 - Opt-in dating directory, gallery and isolated messaging. Additive SQL migration.

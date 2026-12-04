@@ -1,0 +1,90 @@
+[
+  {
+    "test": "Home uses real feed fixture and escapes body; Back hidden",
+    "result": "PASS"
+  },
+  {
+    "test": "Eleven persistent feature routes render",
+    "result": "PASS"
+  },
+  {
+    "test": "Token refresh preserves current route",
+    "result": "PASS"
+  },
+  {
+    "test": "Explicit location request and throttled result",
+    "result": "PASS"
+  },
+  {
+    "test": "Follow stored and own following count updated",
+    "result": "PASS"
+  },
+  {
+    "test": "Comment and emoji saved",
+    "result": "PASS"
+  },
+  {
+    "test": "Share opens internal/external choices",
+    "result": "PASS"
+  },
+  {
+    "test": "Unverified job publisher cannot access create UI",
+    "result": "PASS"
+  },
+  {
+    "test": "Dating opt-in and separate photo",
+    "result": "PASS"
+  },
+  {
+    "test": "Create community and join public community (fixture)",
+    "result": "PASS"
+  },
+  {
+    "test": "Audio-only permission and track cleanup",
+    "result": "PASS"
+  },
+  {
+    "test": "Photo cropping saves both photos; failure preserves saved photo and draft",
+    "result": "PASS"
+  },
+  {
+    "test": "Composer and comment emoji choices are hidden until requested",
+    "result": "PASS"
+  },
+  {
+    "test": "Dating carousel pause, selectable interests persisted and saved profile preview",
+    "result": "PASS"
+  },
+  {
+    "test": "Responsive profile and dating fit mobile viewport",
+    "result": "PASS"
+  },
+  {
+    "test": "Post editing, actual uploaded file and profile Photos tab",
+    "result": "PASS"
+  },
+  {
+    "test": "Dating gallery persists separate media; separate dating inbox opens",
+    "result": "PASS"
+  },
+  {
+    "test": "Nonmatching profile browsable and message stored only in dating inbox (mock backend)",
+    "result": "PASS"
+  },
+  {
+    "test": "Dating cards two columns, separate circular avatars, photo viewer and reverse navigation",
+    "result": "PASS"
+  },
+  {
+    "test": "Account menu opens, Escape closes, Saved routes, mobile logout visible",
+    "result": "PASS"
+  },
+  {
+    "test": "Logout failure retry, successful signout, media cleanup, no DB mutations, sign back in",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS"
+  }
+]

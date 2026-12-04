@@ -1,0 +1,4 @@
+[
+  "PASS: Two browser peers exchange actual WebRTC offer and answer through RPC fixture",
+  "BLOCKED: No ICE candidates in this browser environment; remote audio/video transmission not verified."
+]
