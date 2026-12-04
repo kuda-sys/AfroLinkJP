@@ -91,3 +91,7 @@ body.auth-body{background:var(--auth-bg)}
 }
 
 .auth-glass-footer{flex-wrap:wrap}.auth-glass-footer .auth-link{color:#fff}.auth-stage{max-width:1240px}.auth-shell-modern{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.auth-shell-modern *{box-sizing:border-box}.auth-shell-modern button,.auth-shell-modern input{font:inherit}.auth-shell-modern .auth-btn-grad{font-weight:800}.auth-shell-modern .auth-input-wrap input{min-width:0}.auth-shell-modern .auth-help-links{flex-wrap:wrap}body:has(#verifyRoot),body:has(#resetRoot){margin:0}
+
+/* v0.26 brand refresh */
+
+.auth-brand-top strong,.auth-brand-dark strong{display:inline-flex;gap:0}.auth-brand-top .afro,.auth-brand-dark .afro{color:#f7c600!important}.auth-brand-top .link,.auth-brand-dark .link{color:#22c55e!important}.auth-brand-top span,.auth-brand-dark span{background:none!important;-webkit-text-fill-color:initial!important}
