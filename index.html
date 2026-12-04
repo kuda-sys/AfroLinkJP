@@ -7,7 +7,7 @@
 <meta property="og:image" content="assets/brand/afrolinkjp-social-sharing.png"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="AfroLinkJP — Connect, share and belong with the African community in Japan and beyond.">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/afrolinkjp-app-icon-512.png">
-<title>AfroLinkJP — Connect • Share • Belong | v0.20 Account Menu</title>
+<title>AfroLinkJP — Connect • Share • Belong | v0.21 Creative Studio</title>
 <link rel="stylesheet" href="auth-theme.css?v=020">
 <style>
 :root{--green:#7000ff;--gold:#ff9d00;--ink:#211936;--muted:#7d7890;--line:#e9e4f2;--bg:#f7f5fc;--purple:#7000ff;--blue:#087bff;--magenta:#f000c8;--coral:#ff5733}
@@ -337,6 +337,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,Blink
 .account-menu-wrap{position:relative;flex-shrink:0}.account-menu{position:absolute;top:calc(100% + 12px);right:0;width:min(320px,calc(100vw - 24px));padding:12px;background:#fff;color:#17233f;border:1px solid #e5e9f2;border-radius:20px;box-shadow:0 20px 65px #0a132d38;z-index:30;max-height:calc(100dvh - 85px);overflow:auto}.account-menu button,.account-menu a{width:100%;text-align:left;background:transparent;color:#24324f;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:12px;padding:10px;font-weight:650;font-size:14px}.account-menu button:hover,.account-menu a:hover{background:#f1f3fa}.account-menu :focus-visible,.profile-chip:focus-visible{outline:2px solid #7250d6;outline-offset:2px}.account-menu-profile .avatar{width:44px;height:44px}.account-menu-profile strong{display:block;overflow-wrap:anywhere}.account-menu-profile small{display:block;color:#68758e;font-size:12px;margin-top:3px;font-weight:500}.account-menu-divider{height:1px;background:#e9edf5;margin:8px 3px}.account-menu-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f0edf8;color:#55418b;flex-shrink:0}.account-menu-icon svg{width:20px;height:20px}.account-menu-arrow{margin-left:auto;color:#8590a6;font-size:20px}.account-menu .account-menu-logout{color:#b52c4d}.account-menu-logout .account-menu-icon{color:#b52c4d;background:#fcebf0}.account-menu button:disabled{opacity:.6;cursor:wait}.profile-chip[aria-expanded=true]{background:#ffffff29}@media(max-width:760px){.account-menu{position:fixed;top:65px;right:12px}.account-menu .account-menu-item{min-height:48px}}
 </style>
 <link rel="stylesheet" href="social.css">
+<link rel="stylesheet" href="media-studio.css?v=21">
 </head>
 <body>
 <div id="authRoot" hidden></div>
@@ -407,7 +408,7 @@ const avatar=(n,i,c,s=40)=>avatarPhotos[n]?`<div class="avatar" style="width:${s
 const sampleCommentCounts=new Map(posts.map(p=>[p.id,p.comments]));const allPosts=()=>[...myPosts,...posts];
 let toastTimer;function toast(t){const el=document.createElement('div');el.className='toast';el.textContent=String(t??'');$('toast').replaceChildren(el);clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').replaceChildren(),2300)}
 function modal(s){$('overlay').innerHTML=`<div class="modalbg" onclick="if(event.target===this)App.close()"><div class="modal">${s}</div></div>`}
-function close(){if(storyTimerId){clearInterval(storyTimerId);storyTimerId=null}$('overlay').innerHTML='';releasePreview()}
+function close(){window.MediaStudio?.cancel();window.Social?.clearComposer?.();if(storyTimerId){clearInterval(storyTimerId);storyTimerId=null}$('overlay').innerHTML='';releasePreview()}
 function nav(){ $('appBackButton').hidden=page==='Home'; $('nav').innerHTML=menu.map(([n,i])=>`<button class="${page===n?'active':''}" onclick="App.go('${n}')">${i} &nbsp; ${n}</button>`).join('');
 $('mobile').innerHTML=['Home','Discover','Live-Community','Messages','AfroDating'].map((n,i)=>`<button class="${page===n?'active':''}" onclick="App.go('${n}')"><b>${['⌂','⌕','♧','✉','♡'][i]}</b>${n==='AfroDating'?'Dating':n}</button>`).join('');
 if(!window.AfroNearby){$('suggestions').innerHTML=people.slice(0,3).map(p=>`<div class="row" style="margin:10px 0"><button class="click-profile" style="padding:0;background:transparent" onclick="${p.own?'App.openMyProfile()':`App.viewProfile(${arg(p.name)})`}">${avatar(p.name,p.initial,p.color,32)}</button><div class="grow"><b class="click-profile" style="font-size:12px" onclick="${p.own?'App.openMyProfile()':`App.viewProfile(${arg(p.name)})`}">${escapeHTML(p.name)}</b><div class="muted">${escapeHTML(p.place)}</div></div><button class="soft" onclick="App.follow(${arg(p.name)})">${following.has(p.name)?'Following':'Follow'}</button></div>`).join('')}}
@@ -505,8 +506,9 @@ restoreRoute();render();try{const y=Number(sessionStorage.getItem('afj_scroll_y'
 })();
 </script>
 <script src="auth-theme.js?v=020"></script>
-<script src="social.js"></script>
-<script src="stage2.js?v=020"></script>
+<script src="media-studio.js?v=21"></script>
+<script src="social.js?v=021"></script>
+<script src="stage2.js?v=021"></script>
 <script src="stage3.js"></script>
 <script src="live-community.js"></script>
 </body>

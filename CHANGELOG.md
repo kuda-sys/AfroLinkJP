@@ -1,3 +1,7 @@
+## v0.21 — Creative Studio & Dating Spaces
+- Shared crop/filter/trim editor, cleaner post menu, profile Photos/Videos tabs.
+- Opt-in dating directory, gallery and isolated messaging. Additive SQL migration.
+
 ## v0.20 — Account menu & logout
 - Profile dropdown on desktop and mobile with real account routes and local-session logout.
 - Removed duplicated verification form from login page; dedicated verification/recovery URLs retained.

@@ -1,3 +1,7 @@
+# AfroLinkJP v0.21 — Creative Studio & Dating Spaces
+
+Current release: see RELEASE-v0.21.md. Apply `supabase/v0.21-media-dating.sql` after the v0.17 migration and before deploying.
+
 # AfroLinkJP v0.20 — Account menu & logout
 
 Current release: see RELEASE-v0.20.md.

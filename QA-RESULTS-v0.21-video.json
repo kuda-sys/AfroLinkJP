@@ -1,0 +1,1 @@
+{"test":"Actual browser video trim, square crop and monochrome export","result":"PASS","browser":"Chromium headless","fixture":"2-second synthetic video and audio","trim_seconds":[0.3,1.5],"ffprobe":{"video":"VP9","width":120,"height":120,"audio":"Opus"},"scope":"Local media export only; no real Supabase upload tested"}
