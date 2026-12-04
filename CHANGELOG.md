@@ -1,3 +1,8 @@
+## v0.18 — Auth Flow & Welcome UI
+- Added dedicated verification and password recovery pages.
+- Modernized sign-in and signup experience.
+- Added smooth post-action instruction states and rotating hero banners.
+
 # v0.15 — Connected Features
 
 Persistent signed-in feature routes; repaired storage setup; improved navigation, media, comments, replies, reactions, internal sharing, location diagnostics, communities, messages, publisher verification, listings, dating opt-in and profiles. See RELEASE-v0.15.md for scope and unverified backend limitations.

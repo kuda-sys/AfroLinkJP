@@ -1,3 +1,5 @@
+AfroLinkJP v0.18 — Auth Flow & Welcome UI
+
 # AfroLinkJP v0.17 — Trust & Administration
 
 Start with **RELEASE-v0.17.md**. Incremental upgrade from v0.16 Signature UI.

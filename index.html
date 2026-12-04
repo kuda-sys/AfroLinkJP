@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/afrolinkjp-app-icon-512.png">
 <title>AfroLinkJP — Connect • Share • Belong | v0.17 Trust & Administration</title>
+<link rel="stylesheet" href="auth-theme.css">
 <style>
 :root{--green:#7000ff;--gold:#ff9d00;--ink:#211936;--muted:#7d7890;--line:#e9e4f2;--bg:#f7f5fc;--purple:#7000ff;--blue:#087bff;--magenta:#f000c8;--coral:#ff5733}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -500,6 +501,7 @@ window.App={modal,storyMarkup:stories,go,back,viewProfile,openMyProfile,profileT
 restoreRoute();render();try{const y=Number(sessionStorage.getItem('afj_scroll_y')||0);if(y>0)requestAnimationFrame(()=>window.scrollTo(0,y))}catch(e){}
 })();
 </script>
+<script src="auth-theme.js"></script>
 <script src="social.js"></script>
 <script src="stage2.js"></script>
 <script src="stage3.js"></script>
