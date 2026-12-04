@@ -1,3 +1,8 @@
+## v0.20 — Account menu & logout
+- Profile dropdown on desktop and mobile with real account routes and local-session logout.
+- Removed duplicated verification form from login page; dedicated verification/recovery URLs retained.
+- Existing database schema and SMTP configuration unchanged.
+
 ## v0.18 — Auth Flow & Welcome UI
 - Added dedicated verification and password recovery pages.
 - Modernized sign-in and signup experience.

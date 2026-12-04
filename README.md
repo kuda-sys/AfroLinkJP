@@ -1,3 +1,7 @@
+# AfroLinkJP v0.20 — Account menu & logout
+
+Current release: see RELEASE-v0.20.md.
+
 AfroLinkJP v0.18 — Auth Flow & Welcome UI
 
 # AfroLinkJP v0.17 — Trust & Administration
