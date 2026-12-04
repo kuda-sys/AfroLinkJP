@@ -336,7 +336,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,Blink
 /* v0.20 account popover — shared by desktop and mobile. */
 .account-menu-wrap{position:relative;flex-shrink:0}.account-menu{position:absolute;top:calc(100% + 12px);right:0;width:min(320px,calc(100vw - 24px));padding:12px;background:#fff;color:#17233f;border:1px solid #e5e9f2;border-radius:20px;box-shadow:0 20px 65px #0a132d38;z-index:30;max-height:calc(100dvh - 85px);overflow:auto}.account-menu button,.account-menu a{width:100%;text-align:left;background:transparent;color:#24324f;border-radius:12px;text-decoration:none;display:flex;align-items:center;gap:12px;padding:10px;font-weight:650;font-size:14px}.account-menu button:hover,.account-menu a:hover{background:#f1f3fa}.account-menu :focus-visible,.profile-chip:focus-visible{outline:2px solid #7250d6;outline-offset:2px}.account-menu-profile .avatar{width:44px;height:44px}.account-menu-profile strong{display:block;overflow-wrap:anywhere}.account-menu-profile small{display:block;color:#68758e;font-size:12px;margin-top:3px;font-weight:500}.account-menu-divider{height:1px;background:#e9edf5;margin:8px 3px}.account-menu-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:#f0edf8;color:#55418b;flex-shrink:0}.account-menu-icon svg{width:20px;height:20px}.account-menu-arrow{margin-left:auto;color:#8590a6;font-size:20px}.account-menu .account-menu-logout{color:#b52c4d}.account-menu-logout .account-menu-icon{color:#b52c4d;background:#fcebf0}.account-menu button:disabled{opacity:.6;cursor:wait}.profile-chip[aria-expanded=true]{background:#ffffff29}@media(max-width:760px){.account-menu{position:fixed;top:65px;right:12px}.account-menu .account-menu-item{min-height:48px}}
 </style>
-<link rel="stylesheet" href="social.css">
+<link rel="stylesheet" href="social.css?v=024">
 <link rel="stylesheet" href="live-community.css">
 <link rel="stylesheet" href="media-studio.css?v=22">
 </head>
@@ -362,7 +362,7 @@ body{background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,Blink
 </aside>
 <main id="main"></main>
 <aside class="right">
-<div class="panel nearby-card"><b>People Close to You</b><div data-nearby-panel id="suggestions" style="margin-top:4px"><p class="nearby-status">No nearby members to show.</p></div></div>
+<div class="panel nearby-card"><b>People Close to You</b><p class="nearby-intro">Last known locations within 100 km</p><div data-nearby-panel id="suggestions" style="margin-top:4px"><p class="nearby-status">No nearby members to show.</p></div></div>
 <div class="panel"><b>Explore AfroLinkJP</b><button class="trend-link" onclick="App.go('Discover')">Discover members</button><button class="trend-link" onclick="App.go('AfroFood')">Discover African food</button></div>
 <div class="panel"><b>Community events</b><button class="soft" onclick="App.go('AfroEvents')">Explore events</button></div>
 </aside>
@@ -509,9 +509,9 @@ restoreRoute();render();try{const y=Number(sessionStorage.getItem('afj_scroll_y'
 <script src="auth-theme.js?v=020"></script>
 <script src="media-studio.js?v=21"></script>
 <script src="photo-viewer.js?v=022"></script>
-<script src="social.js?v=022"></script>
-<script src="stage2.js?v=021"></script>
-<script src="stage3.js?v=022"></script>
+<script src="social.js?v=024"></script>
+<script src="stage2.js?v=024"></script>
+<script src="stage3.js?v=024"></script>
 <script src="live-community.js"></script>
 </body>
 </html>

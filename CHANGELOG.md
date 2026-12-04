@@ -1,3 +1,7 @@
+## v0.25 — Standard Nearby visibility
+- 12-hour last-known visibility is built in for all Nearby participants, with no separate duration switch.
+- Existing opt-out and location permission preserved.
+
 ## v0.23 — Live Communities Foundation (pilot)
 - Added four-participant WebRTC live rooms with independent microphone and camera controls.
 - Added authenticated signaling and room leases; existing community membership and chat preserved.
