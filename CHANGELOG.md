@@ -1,3 +1,7 @@
+## v0.33 — Marketplace, Messenger & Home Feed Repair (2026-12-14)
+
+See RELEASE-v0.33.md for implementation, test results and limitations.
+
 ## v0.32 — Live Video Experience
 - Bounded playback recovery, creator follow, return-to-video state, long-press options, session feedback and video-only composer.
 - 54/54 simulated browser checks passed. Existing WebRTC pilot unchanged. See RELEASE-v0.32.md.

@@ -1,0 +1,66 @@
+[
+  {
+    "test": "Home fixture loads",
+    "result": "PASS"
+  },
+  {
+    "test": "Secondary query failures retain actual posts",
+    "result": "PASS"
+  },
+  {
+    "test": "Rejected media URL retains text",
+    "result": "PASS"
+  },
+  {
+    "test": "Failed following shows error not false empty",
+    "result": "PASS"
+  },
+  {
+    "test": "Primary failure remains visible with retry",
+    "result": "PASS"
+  },
+  {
+    "test": "Retry restores posts",
+    "result": "PASS"
+  },
+  {
+    "test": "Market uses real fixture listings",
+    "result": "PASS"
+  },
+  {
+    "test": "Search filters listing",
+    "result": "PASS"
+  },
+  {
+    "test": "Listing type filter",
+    "result": "PASS"
+  },
+  {
+    "test": "Device-local saved listing filter",
+    "result": "PASS"
+  },
+  {
+    "test": "Seller conversation includes listing context",
+    "result": "PASS"
+  },
+  {
+    "test": "Messenger inbox renders",
+    "result": "PASS"
+  },
+  {
+    "test": "Chat search filters",
+    "result": "PASS"
+  },
+  {
+    "test": "Conversation opens",
+    "result": "PASS"
+  },
+  {
+    "test": "Draft survives filter and reopen",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS"
+  }
+]
