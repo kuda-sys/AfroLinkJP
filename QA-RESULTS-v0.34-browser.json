@@ -1,0 +1,59 @@
+[
+  {
+    "test": "Initial Home retrieves post",
+    "result": "PASS"
+  },
+  {
+    "test": "Two retrieved posts displayed",
+    "result": "PASS"
+  },
+  {
+    "test": "Preferences are opt-in by default",
+    "result": "PASS"
+  },
+  {
+    "test": "Explicit preference reorders Home",
+    "result": "PASS"
+  },
+  {
+    "test": "Newest first returns server order",
+    "result": "PASS"
+  },
+  {
+    "test": "Following remains independent",
+    "result": "PASS"
+  },
+  {
+    "test": "Home repair survives ranking",
+    "result": "PASS"
+  },
+  {
+    "test": "Home retry works",
+    "result": "PASS"
+  },
+  {
+    "test": "Dedicated Live navigation preserved",
+    "result": "PASS"
+  },
+  {
+    "test": "Live preferences separate",
+    "result": "PASS"
+  },
+  {
+    "test": "Live setting applied and overlay reopened",
+    "result": "PASS"
+  },
+  {
+    "test": "Home setting unchanged",
+    "result": "PASS"
+  },
+  {
+    "test": "Live reset leaves Home intact",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS",
+    "errors": []
+  }
+]

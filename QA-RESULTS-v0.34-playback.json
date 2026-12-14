@@ -1,0 +1,23 @@
+[
+  {
+    "test": "Video preferences rank actual batch",
+    "result": "PASS"
+  },
+  {
+    "test": "Ranked clip plays real fixture",
+    "result": "PASS"
+  },
+  {
+    "test": "Observed watch adds creator preference",
+    "result": "PASS"
+  },
+  {
+    "test": "Newest mode preserves server candidate order",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS",
+    "errors": []
+  }
+]

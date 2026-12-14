@@ -19,7 +19,7 @@ with sync_playwright() as pw:
  p.set_content(str(soup))
  for f in ['social.css','auth-theme.css','media-studio.css','live-community.css','afro-rebuild.css','video-experience.css','afro-social31.css','afro-market33.css']:p.add_style_tag(content=(root/f).read_text())
  p.evaluate('(()=>{'+mock+'})()');p.evaluate("Object.defineProperty(window,'localStorage',{value:{_:{},getItem(k){return this._[k]??null},setItem(k,v){this._[k]=String(v)},removeItem(k){delete this._[k]}}})");p.evaluate("""(()=>{const original=__client.from;window.__failTables=[];__client.from=function(t){const q=original.call(this,t),then=q.then;q.then=function(resolve){if(__failTables.includes(t))return resolve({data:null,error:{message:'Simulated permission error: '+t}});return then.call(q,resolve)};return q};const orig=__client.storage.from;__client.storage.from=function(b){const a=orig.call(this,b);const f=a.createSignedUrl;a.createSignedUrl=async path=>{if(path==='broken.jpg')throw Error('Simulated media failure');return f(path)};return a}})()""");p.evaluate((root/'core-media.js').read_text());p.evaluate((root/'afro-design.js').read_text());[p.evaluate(x) for x in inline]
- for f in ['auth-theme.js','media-studio.js','photo-viewer.js','social.js','stage2.js','stage3.js','live-community.js','interaction.js','video-experience.js']:p.evaluate((root/f).read_text())
+ for f in ['auth-theme.js','media-studio.js','photo-viewer.js','afro-ranking34.js','social.js','stage2.js','stage3.js','live-community.js','interaction.js','video-experience.js']:p.evaluate((root/f).read_text())
  p.wait_for_function('window.App2?.canRender()');p.wait_for_selector('.s15-counts',state='attached')
  def check(name,expr):
   try: p.wait_for_function(expr);results.append({'test':name,'result':'PASS'})

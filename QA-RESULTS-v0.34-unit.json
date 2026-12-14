@@ -1,0 +1,86 @@
+[
+  {
+    "test": "Opt-in required; no implicit event data",
+    "result": "PASS"
+  },
+  {
+    "test": "Default equal candidates preserve order",
+    "result": "PASS"
+  },
+  {
+    "test": "Following signal ranks Home",
+    "result": "PASS"
+  },
+  {
+    "test": "Explicit topic preference",
+    "result": "PASS"
+  },
+  {
+    "test": "Engine preferences independent",
+    "result": "PASS"
+  },
+  {
+    "test": "Accounts independent",
+    "result": "PASS"
+  },
+  {
+    "test": "Chronological override",
+    "result": "PASS"
+  },
+  {
+    "test": "Following override keeps supplied order",
+    "result": "PASS"
+  },
+  {
+    "test": "Positive opted-in Home signal",
+    "result": "PASS"
+  },
+  {
+    "test": "Video completion independent of Home",
+    "result": "PASS"
+  },
+  {
+    "test": "Video skip lowers preference",
+    "result": "PASS"
+  },
+  {
+    "test": "Diversity limits consecutive creators",
+    "result": "PASS"
+  },
+  {
+    "test": "Never inject or remove candidates",
+    "result": "PASS"
+  },
+  {
+    "test": "Engagement counts capped",
+    "result": "PASS"
+  },
+  {
+    "test": "Disable deletes creator history",
+    "result": "PASS"
+  },
+  {
+    "test": "Reset only selected engine",
+    "result": "PASS"
+  },
+  {
+    "test": "Creator records bounded",
+    "result": "PASS"
+  },
+  {
+    "test": "Reload preserves preferences",
+    "result": "PASS"
+  },
+  {
+    "test": "Malformed storage safe",
+    "result": "PASS"
+  },
+  {
+    "test": "Expired history ignored after reload",
+    "result": "PASS"
+  },
+  {
+    "test": "Storage refusal falls back to session",
+    "result": "PASS"
+  }
+]

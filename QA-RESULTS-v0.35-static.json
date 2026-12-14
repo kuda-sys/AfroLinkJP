@@ -1,0 +1,43 @@
+{
+  "js_syntax": {
+    "interaction.js": true,
+    "auth-theme.js": true,
+    "afro-ranking34.js": true,
+    "social.js": true,
+    "verify-email.js": true,
+    "video-experience.js": true,
+    "stage2.js": true,
+    "supabase-config.js": true,
+    "video-feed.js": true,
+    "stage3.js": true,
+    "reset-password.js": true,
+    "afro-design.js": true,
+    "live-community.js": true,
+    "photo-viewer.js": true,
+    "media-studio.js": true,
+    "core-media.js": true,
+    "admin.js": true
+  },
+  "supabase_unchanged": {
+    "supabase/CHECK-v0.17.sql": true,
+    "supabase/v0.17-trust-admin.sql": true,
+    "supabase/v0.15-social-launch.sql": true,
+    "supabase/BOOTSTRAP-ADMIN-v0.17.sql": true,
+    "supabase/ADMIN-v0.15.sql": true,
+    "supabase/LIVE-v0.23.sql": true,
+    "supabase/NEARBY-v0.24.sql": true,
+    "supabase/v0.10-location-stories.sql": true,
+    "supabase/INTERACTION-v0.28.sql": true,
+    "supabase/PROFILE-REPAIR-v0.16.sql": true,
+    "supabase/NEARBY-v0.25.sql": true,
+    "supabase/v0.14-core-reconstruction.sql": true,
+    "supabase/v0.21-media-dating.sql": true,
+    "supabase/NEARBY-v0.22.sql": true,
+    "supabase/schema.sql": true,
+    "supabase/SETUP-v0.15.sql": true,
+    "supabase/TEST-SCREENING-v0.17.sql": true,
+    "supabase/v0.12-communities-foundation.sql": true,
+    "supabase/email-templates/confirm-signup.html": true,
+    "supabase/email-templates/reset-password.html": true
+  }
+}

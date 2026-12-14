@@ -1,3 +1,10 @@
+## v0.35 — Dating Experience
+Photo-first dating discovery, explicit Like/Pass, undo, mutual matches, sent likes and dedicated navigation. Existing backend unchanged.
+
+## v0.34 — Independent feed recommendations (2026-12-14)
+
+Separate local Home and For You rankers, feed preferences, optional activity learning, chronological modes and retained Home retrieval repair. See RELEASE-v0.34.md.
+
 ## v0.33 — Marketplace, Messenger & Home Feed Repair (2026-12-14)
 
 See RELEASE-v0.33.md for implementation, test results and limitations.

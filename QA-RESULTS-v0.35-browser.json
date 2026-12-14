@@ -1,0 +1,59 @@
+[
+  {
+    "test": "Suggested filter respects compatibility",
+    "result": "PASS"
+  },
+  {
+    "test": "Everyone displays both",
+    "result": "PASS"
+  },
+  {
+    "test": "Pass hides without database write",
+    "result": "PASS"
+  },
+  {
+    "test": "Undo pass restores card",
+    "result": "PASS"
+  },
+  {
+    "test": "Single card optional",
+    "result": "PASS"
+  },
+  {
+    "test": "Like saved via existing interest table",
+    "result": "PASS"
+  },
+  {
+    "test": "Mutual confirmation displayed",
+    "result": "PASS"
+  },
+  {
+    "test": "Matches uses server mutual flag",
+    "result": "PASS"
+  },
+  {
+    "test": "Match message action exists",
+    "result": "PASS"
+  },
+  {
+    "test": "Sent likes visible",
+    "result": "PASS"
+  },
+  {
+    "test": "Remove like persists",
+    "result": "PASS"
+  },
+  {
+    "test": "Home feed still displays",
+    "result": "PASS"
+  },
+  {
+    "test": "Live navigation remains",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS",
+    "errors": []
+  }
+]

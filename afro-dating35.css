@@ -1,0 +1,30 @@
+
+/* v0.35 original AfroDating design, scoped to dating surface */
+.afj35-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 12px 8px}
+.afj35-brand{display:flex;align-items:center;gap:8px;font-size:clamp(23px,5vw,34px);font-weight:850;letter-spacing:-.05em;color:#e64d72}
+.afj35-brand svg{fill:currentColor;stroke:none}.afj35-head p,.afj35-toolbar p{margin:4px 0;color:var(--muted,#777);font-size:13px}
+.afj35-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px 4px;border-bottom:1px solid #8883;margin-bottom:12px}
+.afj35-nav button{display:grid;justify-items:center;gap:5px;border:0;background:transparent;color:inherit;border-radius:12px;padding:9px 3px;font-size:12px;font-weight:700;cursor:pointer}
+.afj35-nav button[aria-pressed=true]{color:#e64d72;background:#e64d7219}
+.afj35-toolbar{padding:8px 8px 12px}.afj35-toolbar h2{margin:0;font-size:22px}
+.afj35-controls{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.afj35-controls button{display:inline-flex;align-items:center;gap:4px;border:1px solid #8884;border-radius:999px;padding:7px 11px;background:transparent;color:inherit;font-size:12px;cursor:pointer}
+.afj35-controls button svg{width:15px;height:15px}.afj35-controls button[aria-pressed=true]{border-color:#e64d72;color:#e64d72;font-weight:700}
+.afj35-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 4px}
+.afj35-grid.afj35-single{grid-template-columns:minmax(0,480px);justify-content:center}
+.afj35-card{min-width:0;border:1px solid #8883;border-radius:18px;overflow:hidden;background:var(--panel,transparent);box-shadow:0 5px 16px #0001}
+.afj35-photo{width:100%;display:block;position:relative;aspect-ratio:3/4;overflow:hidden;border:0;background:#463347;color:white;padding:0;text-align:left;cursor:pointer}
+.afj35-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.afj35-photo-gradient{position:absolute;inset:0;background:linear-gradient(transparent 30%,#000b 80%,#000e)}
+.afj35-photo-meta{position:absolute;bottom:12px;left:10px;right:25px;display:grid;gap:4px;font-size:11px;color:white;overflow-wrap:anywhere}
+.afj35-photo-meta strong{font-size:clamp(18px,3.7vw,27px);line-height:1.1}.afj35-info{position:absolute;right:7px;bottom:12px}.afj35-info svg{width:19px;height:19px}
+.afj35-nophoto{position:absolute;inset:0;display:grid;place-items:center;font-size:12px;color:#eee;padding:8px;text-align:center}
+.afj35-copy{padding:10px;min-height:65px}.afj35-copy p{font-size:13px;margin:0 0 6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}.afj35-copy .v16-tags{max-height:56px;overflow:hidden}
+.afj35-actions{display:flex;justify-content:center;gap:16px;padding:8px 6px 12px}
+.afj35-actions button{display:flex;align-items:center;justify-content:center;gap:4px;flex-direction:column;min-width:48px;min-height:48px;padding:7px;border-radius:50%;background:transparent;font-size:10px;font-weight:700;border:1px solid currentColor;cursor:pointer}
+.afj35-pass{color:#ef526f}.afj35-like{color:#18a878}.afj35-like svg{fill:currentColor;stroke:none}.afj35-actions .afj35-message{border-radius:999px;flex-direction:row;padding:9px 16px;color:#e64d72}
+.afj35-actions button:active{transform:scale(.94)}.afj35-actions button:disabled,.afj35-controls button:disabled{opacity:.45;cursor:default}
+.afj35-match{text-align:center;padding:20px 10px}.afj35-match>span{display:inline-flex;padding:20px;border-radius:50%;background:#e64d721a;color:#e64d72}.afj35-match>span svg{width:40px;height:40px;fill:currentColor}.afj35-match h2{font-size:32px;color:#e64d72}
+@media(min-width:850px){.afj35-grid:not(.afj35-single){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){.afj35-grid{gap:7px}.afj35-photo-meta{left:6px;right:18px}.afj35-actions{gap:8px}.afj35-controls button{padding:7px 8px}}
+@media(prefers-reduced-motion:reduce){.afj35-actions button{transform:none!important}}
