@@ -1,0 +1,43 @@
+[
+  {
+    "test": "Home retrieves original post",
+    "result": "PASS"
+  },
+  {
+    "test": "Ranking exception does not hide Home",
+    "result": "PASS"
+  },
+  {
+    "test": "Stories exception does not hide Home",
+    "result": "PASS"
+  },
+  {
+    "test": "Permission failure does not show old posts",
+    "result": "PASS"
+  },
+  {
+    "test": "Home retry restores posts",
+    "result": "PASS"
+  },
+  {
+    "test": "Live remains available with secondary failures",
+    "result": "PASS"
+  },
+  {
+    "test": "Unknown like and save states disable mutations",
+    "result": "PASS"
+  },
+  {
+    "test": "Leaving Live removes player and overlay",
+    "result": "PASS"
+  },
+  {
+    "test": "Home metadata retry succeeds",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS",
+    "errors": []
+  }
+]

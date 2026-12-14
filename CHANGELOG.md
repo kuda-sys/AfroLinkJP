@@ -1,3 +1,11 @@
+## v0.36 — Integration & Reliability
+
+- Home ranking/story fault isolation and bounded media preparation.
+- Live optional metadata fault tolerance and safe unavailable controls.
+- Messenger polling and superseded response protection.
+- Keyboard focus, reduced motion and long text wrapping.
+- 80 simulated/unit checks passed; no new SQL.
+
 ## v0.35 — Dating Experience
 Photo-first dating discovery, explicit Like/Pass, undo, mutual matches, sent likes and dedicated navigation. Existing backend unchanged.
 

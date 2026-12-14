@@ -1,3 +1,9 @@
+# AfroLinkJP v0.36 — Integration & Reliability
+
+Current release: **RELEASE-v0.36.md**. Private staging candidate. No new SQL for a working v0.35 installation.
+
+---
+
 # AfroLinkJP v0.34 — Independent feed recommendations
 
 Current release: **RELEASE-v0.34.md**. No new SQL migration for a working v0.33 installation. Private test build; read release notes before deployment.

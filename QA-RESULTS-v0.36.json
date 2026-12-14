@@ -1,0 +1,436 @@
+{
+  "baseline": "AfroLink_v0.35_Dating.zip",
+  "suites": {
+    "v036_integration_browser.py": [
+      {
+        "test": "Home retrieves original post",
+        "result": "PASS"
+      },
+      {
+        "test": "Ranking exception does not hide Home",
+        "result": "PASS"
+      },
+      {
+        "test": "Stories exception does not hide Home",
+        "result": "PASS"
+      },
+      {
+        "test": "Permission failure does not show old posts",
+        "result": "PASS"
+      },
+      {
+        "test": "Home retry restores posts",
+        "result": "PASS"
+      },
+      {
+        "test": "Live remains available with secondary failures",
+        "result": "PASS"
+      },
+      {
+        "test": "Unknown like and save states disable mutations",
+        "result": "PASS"
+      },
+      {
+        "test": "Leaving Live removes player and overlay",
+        "result": "PASS"
+      },
+      {
+        "test": "Home metadata retry succeeds",
+        "result": "PASS"
+      },
+      {
+        "test": "No uncaught browser errors",
+        "result": "PASS",
+        "errors": []
+      }
+    ],
+    "v035_dating_browser.py": [
+      {
+        "test": "Suggested filter respects compatibility",
+        "result": "PASS"
+      },
+      {
+        "test": "Everyone displays both",
+        "result": "PASS"
+      },
+      {
+        "test": "Pass hides without database write",
+        "result": "PASS"
+      },
+      {
+        "test": "Undo pass restores card",
+        "result": "PASS"
+      },
+      {
+        "test": "Single card optional",
+        "result": "PASS"
+      },
+      {
+        "test": "Like saved via existing interest table",
+        "result": "PASS"
+      },
+      {
+        "test": "Mutual confirmation displayed",
+        "result": "PASS"
+      },
+      {
+        "test": "Matches uses server mutual flag",
+        "result": "PASS"
+      },
+      {
+        "test": "Match message action exists",
+        "result": "PASS"
+      },
+      {
+        "test": "Sent likes visible",
+        "result": "PASS"
+      },
+      {
+        "test": "Remove like persists",
+        "result": "PASS"
+      },
+      {
+        "test": "Home feed still displays",
+        "result": "PASS"
+      },
+      {
+        "test": "Live navigation remains",
+        "result": "PASS"
+      },
+      {
+        "test": "No uncaught browser errors",
+        "result": "PASS",
+        "errors": []
+      }
+    ],
+    "v034_ranking_browser.py": [
+      {
+        "test": "Initial Home retrieves post",
+        "result": "PASS"
+      },
+      {
+        "test": "Two retrieved posts displayed",
+        "result": "PASS"
+      },
+      {
+        "test": "Preferences are opt-in by default",
+        "result": "PASS"
+      },
+      {
+        "test": "Explicit preference reorders Home",
+        "result": "PASS"
+      },
+      {
+        "test": "Newest first returns server order",
+        "result": "PASS"
+      },
+      {
+        "test": "Following remains independent",
+        "result": "PASS"
+      },
+      {
+        "test": "Home repair survives ranking",
+        "result": "PASS"
+      },
+      {
+        "test": "Home retry works",
+        "result": "PASS"
+      },
+      {
+        "test": "Dedicated Live navigation preserved",
+        "result": "PASS"
+      },
+      {
+        "test": "Live preferences separate",
+        "result": "PASS"
+      },
+      {
+        "test": "Live setting applied and overlay reopened",
+        "result": "PASS"
+      },
+      {
+        "test": "Home setting unchanged",
+        "result": "PASS"
+      },
+      {
+        "test": "Live reset leaves Home intact",
+        "result": "PASS"
+      },
+      {
+        "test": "No uncaught browser errors",
+        "result": "PASS",
+        "errors": []
+      }
+    ],
+    "v033_market_messenger_browser.py": [
+      {
+        "test": "Home fixture loads",
+        "result": "PASS"
+      },
+      {
+        "test": "Secondary query failures retain actual posts",
+        "result": "PASS"
+      },
+      {
+        "test": "Rejected media URL retains text",
+        "result": "PASS"
+      },
+      {
+        "test": "Failed following shows error not false empty",
+        "result": "PASS"
+      },
+      {
+        "test": "Primary failure remains visible with retry",
+        "result": "PASS"
+      },
+      {
+        "test": "Retry restores posts",
+        "result": "PASS"
+      },
+      {
+        "test": "Market uses real fixture listings",
+        "result": "PASS"
+      },
+      {
+        "test": "Search filters listing",
+        "result": "PASS"
+      },
+      {
+        "test": "Listing type filter",
+        "result": "PASS"
+      },
+      {
+        "test": "Device-local saved listing filter",
+        "result": "PASS"
+      },
+      {
+        "test": "Seller conversation includes listing context",
+        "result": "PASS"
+      },
+      {
+        "test": "Messenger inbox renders",
+        "result": "PASS"
+      },
+      {
+        "test": "Chat search filters",
+        "result": "PASS"
+      },
+      {
+        "test": "Conversation opens",
+        "result": "PASS"
+      },
+      {
+        "test": "Draft survives filter and reopen",
+        "result": "PASS"
+      },
+      {
+        "test": "No uncaught browser errors",
+        "result": "PASS"
+      }
+    ],
+    "v034_playback_browser.py": [
+      {
+        "test": "Video preferences rank actual batch",
+        "result": "PASS"
+      },
+      {
+        "test": "Ranked clip plays real fixture",
+        "result": "PASS"
+      },
+      {
+        "test": "Observed watch adds creator preference",
+        "result": "PASS"
+      },
+      {
+        "test": "Newest mode preserves server candidate order",
+        "result": "PASS"
+      },
+      {
+        "test": "No uncaught browser errors",
+        "result": "PASS",
+        "errors": []
+      }
+    ],
+    "v034_ranking_unit.cjs": [
+      {
+        "test": "Opt-in required; no implicit event data",
+        "result": "PASS"
+      },
+      {
+        "test": "Default equal candidates preserve order",
+        "result": "PASS"
+      },
+      {
+        "test": "Following signal ranks Home",
+        "result": "PASS"
+      },
+      {
+        "test": "Explicit topic preference",
+        "result": "PASS"
+      },
+      {
+        "test": "Engine preferences independent",
+        "result": "PASS"
+      },
+      {
+        "test": "Accounts independent",
+        "result": "PASS"
+      },
+      {
+        "test": "Chronological override",
+        "result": "PASS"
+      },
+      {
+        "test": "Following override keeps supplied order",
+        "result": "PASS"
+      },
+      {
+        "test": "Positive opted-in Home signal",
+        "result": "PASS"
+      },
+      {
+        "test": "Video completion independent of Home",
+        "result": "PASS"
+      },
+      {
+        "test": "Video skip lowers preference",
+        "result": "PASS"
+      },
+      {
+        "test": "Diversity limits consecutive creators",
+        "result": "PASS"
+      },
+      {
+        "test": "Never inject or remove candidates",
+        "result": "PASS"
+      },
+      {
+        "test": "Engagement counts capped",
+        "result": "PASS"
+      },
+      {
+        "test": "Disable deletes creator history",
+        "result": "PASS"
+      },
+      {
+        "test": "Reset only selected engine",
+        "result": "PASS"
+      },
+      {
+        "test": "Creator records bounded",
+        "result": "PASS"
+      },
+      {
+        "test": "Reload preserves preferences",
+        "result": "PASS"
+      },
+      {
+        "test": "Malformed storage safe",
+        "result": "PASS"
+      },
+      {
+        "test": "Expired history ignored after reload",
+        "result": "PASS"
+      },
+      {
+        "test": "Storage refusal falls back to session",
+        "result": "PASS"
+      }
+    ]
+  },
+  "syntax": [
+    {
+      "file": "admin.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "afro-design.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "afro-ranking34.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "auth-theme.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "core-media.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "interaction.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "live-community.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "media-studio.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "photo-viewer.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "reset-password.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "social.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "stage2.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "stage3.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "supabase-config.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "verify-email.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "video-experience.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "video-feed.js",
+      "result": "PASS",
+      "error": ""
+    },
+    {
+      "file": "index.html:inline-4",
+      "result": "PASS",
+      "error": ""
+    }
+  ],
+  "supabase_files_unchanged": 20,
+  "live_backend_tested": false,
+  "physical_android_tested": false
+}

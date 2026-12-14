@@ -35,3 +35,14 @@ body.afj-video-open #toast{z-index:10050}
 }
 @media(prefers-color-scheme:dark){/* app theme remains controlled by existing settings */}
 body.dark .afj-feed-switch,body.dark-mode .afj-feed-switch{background:#23232d;border-color:#363645}
+
+/* v0.36: keyboard focus and motion preferences across the rebuilt shells */
+.afj-video-overlay button:focus-visible,.afj-video-overlay input:focus-visible,
+#s15content button:focus-visible,#s15content input:focus-visible,#s15content textarea:focus-visible,
+.mobile button:focus-visible{outline:2px solid #9575ff;outline-offset:3px}
+.afj-video-overlay button:disabled{opacity:.55;cursor:not-allowed}
+#s15content .post,#s15content .s15-bubble{overflow-wrap:anywhere}
+#s15content .s15-bubble{min-width:0}
+@media(prefers-reduced-motion:reduce){
+ .afj-video-overlay *,#s15content *, .mobile *{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
