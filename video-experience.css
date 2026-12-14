@@ -1,1 +1,40 @@
 body.afj-video-open{overflow:hidden!important}.afj-video-overlay{position:fixed;inset:0;z-index:10000;background:#080808;color:white;display:flex;flex-direction:column;height:100dvh;overflow:hidden;overscroll-behavior:none}.afj-video-overlay button{color:white;background:#222b;border:0;border-radius:9px;padding:9px;font:inherit;cursor:pointer}.afj-video-bar,.afj-video-bottom{display:flex;align-items:center;justify-content:space-around;gap:4px;flex:none;padding:8px;background:#101010}.afj-video-bar{padding-top:max(8px,env(safe-area-inset-top))}.afj-video-bottom{padding-bottom:max(8px,env(safe-area-inset-bottom))}.afj-video-feed{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;touch-action:pan-y}.afj-video-card{height:100%;min-height:100%;width:100%;position:relative;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;background:#000}.afj-video-card video{width:100%;height:100%;object-fit:contain;display:block}.afj-video-info{position:absolute;bottom:12px;left:12px;right:92px;text-shadow:0 1px 4px black;background:#0006;border-radius:8px;padding:8px}.afj-video-info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:5px 0;color:white}.afj-video-actions{position:absolute;right:8px;bottom:20px;display:grid;gap:12px}.afj-video-status{position:absolute;top:48%;left:10%;right:10%;text-align:center;pointer-events:none}.afj-layout-picker{display:block;margin-bottom:10px}.afj-layout-picker select{max-width:100%;color:#fff;background:#302a40;padding:7px}.afj-live-stage[data-layout=nine],.afj-live-stage[data-layout=audio]{grid-template-columns:repeat(3,minmax(0,1fr))}.afj-live-stage[data-layout=nine] .afj-live-tile,.afj-live-stage[data-layout=audio] .afj-live-tile{min-height:0;aspect-ratio:1}.afj-live-stage[data-layout=audio] video{opacity:0}.afj-live-stage[data-layout=audio] .afj-live-avatar{display:grid!important}.afj-live-stage[data-layout=host] .afj-live-tile[data-host=true]{grid-column:1/-1;order:-1;aspect-ratio:16/9}.afj-live-stage[data-layout=solo]{grid-template-columns:1fr}.afj-live-stage[data-layout=solo] .afj-live-tile[data-host=false]{display:none}.afj-live-stage[data-layout=solo] .afj-live-tile[data-host=true]{aspect-ratio:9/16;max-height:65dvh}.afj-live-stage .afj-live-tile video{object-fit:contain}
+
+/* Live has a deliberately distinct, media-first navigation language. */
+.afj-video-overlay{font-family:system-ui,-apple-system,BlinkMacSystemFont,sans-serif}
+.afj-video-overlay .afj-video-bar{position:absolute;top:0;left:0;right:0;z-index:5;background:linear-gradient(#0009,transparent);padding: max(14px,env(safe-area-inset-top)) 12px 22px;justify-content:center;gap:15px}
+.afj-video-bar button{background:transparent;padding:8px 2px;font-size:15px;font-weight:650;color:#ddd;border-radius:0;position:relative}
+.afj-video-bar button.selected{color:white}
+.afj-video-bar button.selected:after{content:"";position:absolute;bottom:0;left:30%;right:30%;height:3px;border-radius:3px;background:white}
+.afj-video-bar .afj-live-tab{font-size:12px;border:1px solid #ffffff85;padding:4px 6px;border-radius:5px}
+.afj-video-bar .afj-sound{position:absolute;right:12px;top:max(14px,env(safe-area-inset-top))}
+.afj-sound .afj-btn-label{display:none}
+.afj-video-feed{position:relative;scroll-behavior:auto}
+.afj-video-card{isolation:isolate}
+.afj-video-card:after{content:"";position:absolute;inset:45% 0 0;pointer-events:none;z-index:1;background:linear-gradient(transparent,#0009)}
+.afj-video-card video{object-fit:contain}
+.afj-video-info,.afj-video-actions,.afj-seek{z-index:2}
+.afj-video-info{background:transparent;left:16px;bottom:27px;right:76px;padding:0;text-shadow:0 1px 4px #000}
+.afj-video-info .afj-creator{background:none;padding:3px 0;font-size:16px;font-weight:750;text-align:left}
+.afj-video-info p{font-size:14px;line-height:1.45;cursor:pointer;white-space:pre-line}
+.afj-video-info p.expanded{display:block;max-height:38dvh;overflow:auto}
+.afj-video-actions{right:9px;bottom:35px;gap:11px}
+.afj-video-actions button{background:transparent;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:51px;padding:2px 0;text-shadow:0 1px 5px black;font-size:11px;font-weight:650}
+.afj-video-actions svg{width:30px;height:30px;filter:drop-shadow(0 1px 3px #0009)}
+.afj-video-actions .afj-avatar{margin-bottom:5px}
+.afj-avatar img,.afj-avatar svg{width:43px;height:43px;object-fit:cover;border-radius:50%;border:2px solid white;background:#333}
+.afj-avatar .afj-btn-label{display:none}
+.afj-video-actions button.liked{color:#ff436d}
+.afj-video-overlay .afj-video-bottom{height:64px;box-sizing:content-box;background:#090909;border-top:1px solid #ffffff25;padding:0 5px max(0px,env(safe-area-inset-bottom));gap:0}
+.afj-video-bottom button{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#fff;font-size:10px;background:none;padding:5px 0;border-radius:0}
+.afj-video-bottom button svg{width:25px;height:25px}
+.afj-video-bottom .afj-create svg{background:white;color:black;width:43px;height:31px;border-radius:8px;box-shadow:-3px 0 #9f6bff,3px 0 #ff5273;padding:3px;box-sizing:border-box}
+.afj-seek{position:absolute;bottom:6px;left:2%;width:96%;height:4px;accent-color:white;cursor:pointer;margin:0}
+.afj-video-status{z-index:4;pointer-events:auto;font-size:14px}
+.afj-video-status:empty{display:none}
+.afj-heart{position:absolute;top:42%;left:calc(50% - 40px);z-index:4;color:#ff436d;pointer-events:none;animation:afjHeart .65s ease-out forwards}
+.afj-heart svg{width:80px;height:80px}
+@keyframes afjHeart{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4) translateY(-25px)}}
+.afj-video-error{position:absolute;top:45%;left:50%;transform:translateX(-50%);z-index:5}
+@media(min-width:761px){.afj-video-overlay .afj-video-feed{width:min(100%,560px);align-self:center}.afj-video-bar,.afj-video-bottom{width:min(100%,560px);box-sizing:border-box;align-self:center}.afj-video-overlay .afj-video-bar{left:50%;transform:translateX(-50%);right:auto}}
+@media(prefers-reduced-motion:reduce){.afj-heart{animation:none;opacity:0}}

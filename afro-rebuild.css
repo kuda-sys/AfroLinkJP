@@ -1,0 +1,37 @@
+
+/* v0.30 shared design primitives; preserve original feature controllers. */
+#nav button{display:flex;align-items:center;gap:13px;text-align:left}
+#nav button svg{flex:0 0 24px}#nav button span{flex:1}
+#mobile button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;flex:1;min-width:0;padding:8px 0 7px;border-radius:0;position:relative;white-space:nowrap;font-size:10px}
+#mobile button.active:before{content:"";position:absolute;top:0;left:14%;right:14%;height:3px;border-radius:3px;background:currentColor}
+#mobile button svg{width:23px;height:23px}
+.afj-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.afj-menu-grid button{display:flex;align-items:center;gap:9px;background:var(--bg,#f4f5f7);color:var(--ink,#151515);padding:14px 10px;border-radius:9px;text-align:left}
+.afj-feed-switch{display:flex;gap:8px;align-items:center;margin:8px 0 12px;padding:6px;background:#fff;border-radius:10px;border:1px solid #e5e5eb}
+.afj-feed-switch button{background:transparent;color:#646575;padding:8px 16px;border-radius:8px;font-weight:650}
+.afj-feed-switch button.selected{background:#eee5ff;color:#6500de}
+.afj-feed-switch .afj-feed-refresh{margin-left:auto;font-size:20px;padding:2px 12px}
+.layout[data-route=Home] .post .actions button{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0}
+.layout[data-route=Home] .post .actions svg{width:20px;height:20px}
+.layout[data-route=Home] .composer{padding:13px 14px;border-radius:12px;box-shadow:none}
+.layout[data-route=Home] .post{box-shadow:none;border-radius:12px}
+.layout[data-route=Home] .post .row{gap:10px}
+.layout[data-route=Home] .post .actions{border-top:1px solid var(--line,#ddd);padding-top:5px}
+.layout[data-route=Home] .post .actions button{background:transparent}
+.layout[data-route=Home] .post .s15-counts{padding-bottom:5px}
+.layout[data-route=Home] .post .afj-preview-button{border-radius:4px}
+.layout[data-route=Messages] #s15inbox .panel{box-shadow:none;border-radius:12px}
+.layout[data-route=AfroMarket] .s15-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.layout[data-route=AfroMarket] .s15-listing{box-shadow:none;border-radius:10px;padding:13px}
+.layout[data-route=AfroMarket] .s15-listing h3{font-size:16px;overflow-wrap:anywhere}
+body.afj-video-open #overlay .modalbg{z-index:10020;align-items:end;justify-items:center;padding:0;background:#0007}
+body.afj-video-open #overlay .modal{width:min(100%,580px);max-height:75dvh;border-radius:20px 20px 0 0;padding:22px 18px max(22px,env(safe-area-inset-bottom));overflow:auto}
+body.afj-video-open #toast{z-index:10050}
+@media(max-width:760px){
+.layout[data-route=Home] #main{padding-left:0;padding-right:0}
+.layout[data-route=Home] .post,.layout[data-route=Home] .composer,.layout[data-route=Home] .afj-feed-switch{border-radius:0;border-left:0;border-right:0;margin-bottom:8px}
+.layout[data-route=Home] .post{padding:12px}
+#mobile{padding:0 2px max(2px,env(safe-area-inset-bottom))}
+}
+@media(prefers-color-scheme:dark){/* app theme remains controlled by existing settings */}
+body.dark .afj-feed-switch,body.dark-mode .afj-feed-switch{background:#23232d;border-color:#363645}
