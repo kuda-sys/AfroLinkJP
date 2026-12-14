@@ -1,0 +1,64 @@
+
+/* v0.31: scoped social surfaces. Live and Dating keep their existing controllers. */
+.afj31-profile,.afj31-discover-head,.afj31-notice-head{background:var(--card,#fff);color:inherit;border-radius:14px;padding:16px;margin-bottom:12px}
+.afj31-profile{padding:0;overflow:visible;box-shadow:none}
+.afj31-profile .v16-cover{position:relative;border-radius:12px 12px 0 0;min-height:160px;height:clamp(165px,29vw,315px)}
+.afj31-cover-open{position:absolute;inset:0;background:transparent;border:0;width:100%;z-index:0}
+.afj31-profile .v16-glass{position:absolute;bottom:12px;right:12px;z-index:1}
+.afj31-profile .v16-profile-identity{position:relative;display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;padding:0 20px 16px;margin-top:-36px}
+.afj31-avatar-wrap{position:relative;flex-shrink:0}.afj31-avatar-wrap .s15-avatar{border:4px solid var(--card,#fff);width:120px;height:120px;object-fit:cover;border-radius:50%;box-shadow:0 2px 9px #0002}
+.afj31-avatar-open{padding:0;border:0;background:transparent;border-radius:50%}
+.afj31-profile .v16-profile-name{flex:1;min-width:160px;margin:0;padding-top:38px}
+.afj31-profile h1{margin:0;font-size:clamp(25px,3vw,34px);line-height:1.15;overflow-wrap:anywhere}
+.afj31-profile .v16-profile-stats{display:flex;gap:8px;margin:4px 0;flex-wrap:wrap}
+.afj31-profile .v16-profile-stats button{padding:2px 0;background:transparent;color:inherit;font-weight:600}
+.afj31-profile-actions{display:flex;align-items:center;gap:8px;margin:0}
+.afj31-profile-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px}
+.afj31-profile-actions svg{width:18px;height:18px}
+.afj31-profile-menu{position:relative}.afj31-profile-menu summary{cursor:pointer;list-style:none;background:var(--bg,#eee);padding:8px 14px;border-radius:8px;font-size:22px}
+.afj31-profile-menu div{position:absolute;right:0;top:100%;z-index:5;min-width:145px;background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:8px;padding:6px;box-shadow:0 8px 20px #0002}
+.afj31-profile-menu div button{width:100%;white-space:nowrap}
+.afj31-profile-tabs{display:flex;gap:0;padding:0 12px;border-top:1px solid var(--line,#ddd);margin:0;background:transparent;overflow:auto}
+.afj31-profile-tabs button{flex:1;border-radius:0;border:0;background:transparent;color:inherit;min-height:48px;white-space:nowrap}
+.afj31-profile-tabs button[aria-pressed=true]{color:var(--purple,#7000ff);box-shadow:inset 0 -3px currentColor}
+.afj31-profile-grid .v16-card,.afj31-profile-grid .panel{box-shadow:none;border-radius:12px}
+.afj31-profile-compose button{width:100%;text-align:left;border-radius:24px;padding:12px}
+.afj31-about h3{margin-top:18px;font-size:15px}
+.afj31-search{display:flex;gap:8px;align-items:center;background:var(--bg,#f0f2f5);border-radius:28px;padding:0 12px;margin:12px 0}
+.afj31-search input.field{margin:0;min-width:0;flex:1;background:transparent;border:none;box-shadow:none}.afj31-search button{padding:5px;background:transparent}
+.afj31-search svg{width:19px;height:19px;flex-shrink:0}
+.afj31-chips{display:flex;gap:8px;overflow:auto;padding:4px 0}
+.afj31-chips button{border:0;border-radius:22px;background:var(--bg,#eee);color:inherit;padding:9px 15px;font-weight:650;white-space:nowrap}
+.afj31-chips button[aria-pressed=true]{color:#6500de;background:#eee5ff}
+.afj31-discover-links{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.afj31-discover-links button{display:flex;gap:8px;align-items:center}
+.afj31-section-title{font-size:19px;margin:16px 0 9px}.afj31-section-title small{font-weight:400;font-size:12px;opacity:.7}
+.afj31-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.afj31-person{overflow:hidden;padding:0!important;box-shadow:none;text-align:left!important}
+.afj31-person-photo{display:block;width:100%;aspect-ratio:1.2;padding:0;border:0;border-radius:0;background:var(--bg,#eee);overflow:hidden}
+.afj31-person-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.afj31-person-info{padding:12px}.afj31-person-info h3{margin:0;font-size:16px;overflow-wrap:anywhere}.afj31-person-info p{font-size:12px;margin:5px 0 12px}
+.afj31-person-info .s15-actions{display:grid;grid-template-columns:1fr;gap:6px}
+.afj31-notice-head h1,.afj31-discover-head h1{font-size:26px;margin:0}
+.afj-notices{padding:8px!important;box-shadow:none}.afj-notices h2{font-size:17px;padding:8px;margin:4px 0}
+.afj-notice{display:flex!important;align-items:center;gap:12px;text-align:left;width:100%;padding:12px!important;border-radius:10px;border:0;color:inherit;background:transparent}
+.afj-notice.unread{background:#7000ff12}.afj31-notice-avatar{position:relative;flex:0 0 56px;height:56px}
+.afj31-notice-avatar img{width:56px;height:56px;object-fit:cover;border-radius:50%}.afj31-notice-avatar span{position:absolute;bottom:-2px;right:-2px;background:#7000ff;color:white;border-radius:50%;width:24px;height:24px;display:grid;place-items:center}
+.afj31-notice-avatar svg{width:14px;height:14px}.afj31-notice-copy{flex:1;overflow-wrap:anywhere}.afj31-notice-copy small{display:block;opacity:.7;margin-top:4px}
+.afj31-notice-dot{width:9px;height:9px;background:#7000ff;border-radius:50%;flex-shrink:0}
+.notification-btn i.afj31-badge{width:auto;min-width:16px;height:16px;padding:0 3px;border-radius:10px;display:grid;place-items:center;font-size:9px;font-style:normal;color:white;background:#d92745;line-height:1}
+#storyPanel .storylist{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:8px}
+#storyPanel .story{scroll-snap-align:start;flex-shrink:0;border-radius:12px;overflow:hidden}
+#storyPanel .afj31-seen .story-ring{border-color:#9da3aa;box-shadow:none}
+#storyPanel .afj31-unseen .story-ring{border-color:#7000ff}
+body.afj31-story-open #overlay .modalbg{background:#07080b;z-index:10020;padding:0}
+body.afj31-story-open #overlay .modal{background:#111;color:white;width:min(100%,500px);max-height:100dvh;border-radius:14px;padding:12px;overflow:auto;box-shadow:none}
+.afj31-story-stage{position:relative;display:flex;flex-direction:column;gap:10px}
+.afj31-story-progress{display:flex;gap:4px}.afj31-story-progress span{flex:1;height:3px;border-radius:3px;background:#ffffff40;overflow:hidden}.afj31-story-progress i{display:block;background:#fff;height:100%}
+.afj31-story-stage .story-view-head{display:flex;align-items:center;gap:8px}.afj31-story-stage .muted{color:#ccc}.afj31-story-stage .soft{background:#ffffff20;color:#fff;border:0}
+.afj31-story-stage .story-view-image{position:relative;background:#080808;height:min(66dvh,620px);border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.afj31-story-stage .story-view-image img{max-height:100%;width:100%;height:100%;object-fit:contain}
+.afj31-story-prev,.afj31-story-next{position:absolute;top:0;bottom:0;width:38%;background:transparent;border:0;border-radius:0}
+.afj31-story-prev{left:0}.afj31-story-next{right:0}.afj31-story-caption{margin:0;overflow-wrap:anywhere}
+body.dark .afj31-profile,body.dark .afj31-discover-head,body.dark .afj31-notice-head,body.dark-mode .afj31-profile,body.dark-mode .afj31-discover-head,body.dark-mode .afj31-notice-head{background:var(--card,#24242b)}
+@media(max-width:760px){.afj31-people{grid-template-columns:repeat(2,minmax(0,1fr))}.afj31-profile .v16-profile-identity{display:block;padding:0 14px 12px;margin-top:-42px}.afj31-profile .v16-profile-name{padding-top:0}.afj31-profile-actions{margin-top:10px}.afj31-profile-actions>button{flex:1}.afj31-profile-grid{display:flex;flex-direction:column}.afj31-profile-tabs{padding:0}.afj31-discover-head,.afj31-notice-head{padding:12px}.afj31-notice-head h1{font-size:22px}.afj31-person-info{padding:9px}.afj31-story-stage .story-view-image{height:65dvh}body.afj31-story-open #overlay .modal{border-radius:0}}
+@media(prefers-reduced-motion:reduce){#storyPanel .storylist{scroll-behavior:auto}}

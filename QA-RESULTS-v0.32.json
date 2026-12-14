@@ -1,0 +1,218 @@
+[
+  {
+    "test": "Home composer and original real-data fixture post",
+    "result": "PASS"
+  },
+  {
+    "test": "Six mobile SVG navigation buttons",
+    "result": "PASS"
+  },
+  {
+    "test": "Following excludes non-followed author",
+    "result": "PASS"
+  },
+  {
+    "test": "Menu preserves legacy routes",
+    "result": "PASS"
+  },
+  {
+    "test": "Direct video entry",
+    "result": "PASS"
+  },
+  {
+    "test": "Five distinct Live navigation SVGs",
+    "result": "PASS"
+  },
+  {
+    "test": "Video sourced from existing posts table",
+    "result": "PASS"
+  },
+  {
+    "test": "Actual video decode and first frame",
+    "result": "PASS"
+  },
+  {
+    "test": "Only current and adjacent media have sources",
+    "result": "PASS"
+  },
+  {
+    "test": "Like writes existing table",
+    "result": "PASS"
+  },
+  {
+    "test": "Comments stay over video feed",
+    "result": "PASS"
+  },
+  {
+    "test": "Rooms exit video without losing directory",
+    "result": "PASS"
+  },
+  {
+    "test": "Route Messages",
+    "result": "PASS"
+  },
+  {
+    "test": "Route Discover",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroMarket",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroDating",
+    "result": "PASS"
+  },
+  {
+    "test": "Route Profile",
+    "result": "PASS"
+  },
+  {
+    "test": "Route Saved",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroJobs",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroBusiness",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroEvents",
+    "result": "PASS"
+  },
+  {
+    "test": "Route AfroFood",
+    "result": "PASS"
+  },
+  {
+    "test": "Discover filters and people cards",
+    "result": "PASS"
+  },
+  {
+    "test": "Following filter excludes nonfollowed",
+    "result": "PASS"
+  },
+  {
+    "test": "Member search filters results",
+    "result": "PASS"
+  },
+  {
+    "test": "Member search returns matching profile",
+    "result": "PASS"
+  },
+  {
+    "test": "Profile redesigned actions and tabs",
+    "result": "PASS"
+  },
+  {
+    "test": "About tab populated",
+    "result": "PASS"
+  },
+  {
+    "test": "Photos empty state",
+    "result": "PASS"
+  },
+  {
+    "test": "Profile posts remain visible",
+    "result": "PASS"
+  },
+  {
+    "test": "Home restored",
+    "result": "PASS"
+  },
+  {
+    "test": "Unseen story tile",
+    "result": "PASS"
+  },
+  {
+    "test": "Story viewer segmented progress and controls",
+    "result": "PASS"
+  },
+  {
+    "test": "Seen state updates",
+    "result": "PASS"
+  },
+  {
+    "test": "Pause control toggles",
+    "result": "PASS"
+  },
+  {
+    "test": "Last story closes",
+    "result": "PASS"
+  },
+  {
+    "test": "Notification groups and badges",
+    "result": "PASS"
+  },
+  {
+    "test": "Unread notifications filter",
+    "result": "PASS"
+  },
+  {
+    "test": "Mark all read updates backend and badge",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: playback starts on re-entry",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: single tap pauses and shows play button",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: explicit play resumes",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: follow persists and updates creator cards",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: Following loads followed creator videos",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: second clip active, single playing",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: second clip manually paused",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: full creator profile route",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: restores same video, tab, time and manual pause",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: session feedback option",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: hidden video removed without deleting backend post",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: video-specific composer",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: text-only video publish rejected",
+    "result": "PASS"
+  },
+  {
+    "test": "v32: exiting Live releases all video elements",
+    "result": "PASS"
+  },
+  {
+    "test": "No uncaught browser errors",
+    "result": "PASS"
+  }
+]

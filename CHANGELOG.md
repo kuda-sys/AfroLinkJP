@@ -1,3 +1,11 @@
+## v0.32 — Live Video Experience
+- Bounded playback recovery, creator follow, return-to-video state, long-press options, session feedback and video-only composer.
+- 54/54 simulated browser checks passed. Existing WebRTC pilot unchanged. See RELEASE-v0.32.md.
+
+## v0.31 — Social Experience
+- Redesigned profiles, Stories, Discover and notifications; preserved Live navigation and existing database.
+- 40/40 simulated browser checks passed. See RELEASE-v0.31.md.
+
 ## v0.25 — Standard Nearby visibility
 - 12-hour last-known visibility is built in for all Nearby participants, with no separate duration switch.
 - Existing opt-out and location permission preserved.

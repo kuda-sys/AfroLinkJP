@@ -1,3 +1,15 @@
+# AfroLinkJP v0.32 — Live Video Experience
+
+Current release: **RELEASE-v0.32.md**. No new SQL migration for a working v0.31 installation. Private test build; read release notes before deployment.
+
+---
+
+# AfroLinkJP v0.31 — Social Experience
+
+Current release: **RELEASE-v0.31.md**. No new SQL migration for a working v0.30 installation. Read the release notes before testing or deploying.
+
+---
+
 # AfroLinkJP v0.21 — Creative Studio & Dating Spaces
 
 Current release: see RELEASE-v0.21.md. Apply `supabase/v0.21-media-dating.sql` after the v0.17 migration and before deploying.
